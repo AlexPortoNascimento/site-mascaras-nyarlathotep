@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ local.pais }}{% endblock %}
+{% block descricao %}{{ local.pais }} — {{ local.cidade }}. {{ local.descricao|truncate(140) }}{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Locação: {{ local.pais }}">
+  <h1><i class="bi {{ local.icone }} me-2" aria-hidden="true"></i>{{ local.pais }}</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{{ local.cidade }}
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container">
+
+    <p class="mb-4">
+      <a href="{{ url_for('mapas') }}" class="btn-portal-secundario">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Todas as locações
+      </a>
+    </p>
+
+    <div class="row g-4">
+
+      <!-- Mapa -->
+      <div class="col-12 col-lg-7">
+        <div class="card-portal p-2 text-center">
+          {% if local.mapa %}
+            <a href="{{ url_for('imagem', id=local.mapa_id) }}" target="_blank" rel="noopener" title="Abrir mapa em tamanho real">
+              <img src="{{ url_for('imagem', id=local.mapa_id) }}" alt="Mapa de {{ local.pais }}" class="mapa-modal-img" />
+            </a>
+          {% else %}
+            <div class="placeholder-img placeholder-img-lg" aria-label="Mapa de {{ local.pais }} — imagem a adicionar">
+              <i class="bi bi-map" style="font-size:3rem;" aria-hidden="true"></i>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Informações -->
+      <div class="col-12 col-lg-5">
+        <article class="card-portal card-mapa w-100">
+          <div class="card-mapa-corpo">
+
+            <p class="card-mapa-descricao">{{ local.descricao }}</p>
+
+            <div class="card-mapa-clima">
+              <i class="bi bi-thermometer-sun me-1" aria-hidden="true"></i>
+              <span>{{ local.clima }}</span>
+            </div>
+
+            <div class="culto-bloco">
+              <div class="culto-header">
+                <i class="bi bi-eye-fill me-2" aria-hidden="true"></i>
+                <span class="culto-titulo">Culto Residente</span>
+              </div>
+              <p class="culto-nome">{{ local.culto_nome }}</p>
+              <p class="culto-descricao">{{ local.culto_descricao }}</p>
+            </div>
+
+          </div>
+        </article>
+      </div>
+
+    </div><!-- /row -->
+
+    <!-- Capítulos ambientados neste local -->
+    <section class="mt-5" aria-label="Capítulos em {{ local.pais }}">
+      <h2 class="section-title">Capítulos</h2>
+      {% if local.capitulos %}
+        <ul class="list-unstyled">
+          {% for capitulo in local.capitulos %}
+            <li class="sessao-item">
+              <h3 class="h5 mb-1">{{ capitulo.titulo }}</h3>
+              <span class="sessao-contagem">{{ capitulo.sessoes_com_data|length }}/{{ capitulo.sessoes|length }} sessões</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-center" style="color:var(--cor-tinta-suave);font-style:italic;">Nenhum capítulo ambientado aqui ainda.</p>
+      {% endif %}
+    </section>
+
+  </div>
+</main>
+{% endblock %}

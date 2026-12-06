@@ -9,7 +9,7 @@ from flask import Flask, Response, render_template, request
 
 from config import config
 from logs import configura_logging
-from models import Imagem, db
+from models import Imagem, Local, db
 from seed import popula_banco
 
 ambiente = os.environ.get("APP_ENV", "development")
@@ -48,6 +48,20 @@ def imagem(id):
     """Entrega uma imagem guardada no banco (avatar ou mapa)."""
     img = db.get_or_404(Imagem, id)
     return Response(img.dados, mimetype=img.mimetype)
+
+
+# ─── Mapas & Locações ─────────────────────────────────────────────────────────
+
+@app.route("/mapas")
+def mapas():
+    locais = Local.query.order_by(Local.id).all()
+    return render_template("mapas/lista.html", locais=locais)
+
+
+@app.route("/mapas/<int:id>")
+def detalhe_local(id):
+    local = db.get_or_404(Local, id)
+    return render_template("mapas/detalhe.html", local=local)
 
 
 # ─── Tratadores de erro ───────────────────────────────────────────────────────

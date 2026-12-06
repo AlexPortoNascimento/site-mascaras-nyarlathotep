@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mapas &amp; Locações{% endblock %}
+{% block descricao %}Mapas e Locações — Os países visitados pelos investigadores em Máscaras de Nyarlathotep, com clima, contexto histórico e cultos.{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Mapas e Locações">
+  <h1>Mapas &amp; Locações</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-globe-americas me-2" aria-hidden="true"></i>
+    Os países visitados ao longo da investigação global de 1925
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal" aria-label="Grid de locações">
+  <div class="container">
+
+    <div class="row g-4" id="grid-locais" aria-label="Lista de países e locações">
+      {% for local in locais %}
+        <div class="col-12 col-md-6 col-xl-4 d-flex">
+          <article class="card-portal card-mapa w-100" aria-label="Locação: {{ local.pais }}">
+
+            <div class="card-mapa-topo">
+              {% if local.mapa %}
+                <img src="{{ url_for('imagem', id=local.mapa_id) }}" alt="Mapa de {{ local.pais }}" class="card-mapa-img" loading="lazy" />
+              {% else %}
+                <div class="card-mapa-img placeholder-img" aria-label="Mapa de {{ local.pais }} — imagem a adicionar">
+                  <i class="bi bi-map" style="font-size:2.5rem;" aria-hidden="true"></i>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="card-mapa-corpo">
+              <div class="card-mapa-head">
+                <i class="bi {{ local.icone }} card-mapa-icone" aria-hidden="true"></i>
+                <div>
+                  <h2 class="card-mapa-pais">{{ local.pais }}</h2>
+                  <p class="card-mapa-cidade">
+                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ local.cidade }}
+                  </p>
+                </div>
+              </div>
+
+              <p class="card-mapa-descricao">{{ local.descricao|truncate(220) }}</p>
+
+              <div class="card-mapa-clima">
+                <i class="bi bi-thermometer-sun me-1" aria-hidden="true"></i>
+                <span>{{ local.clima|truncate(120) }}</span>
+              </div>
+
+              <a href="{{ url_for('detalhe_local', id=local.id) }}" class="btn-portal-secundario d-inline-block mt-3 align-self-start">
+                <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>Ver locação
+              </a>
+            </div>
+
+          </article>
+        </div>
+      {% else %}
+        <div class="col-12 text-center" style="color:var(--cor-tinta-suave);font-style:italic;padding:2rem 0;">
+          <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>Nenhuma locação cadastrada.
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</main>
+{% endblock %}

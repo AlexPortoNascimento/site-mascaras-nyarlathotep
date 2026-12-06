@@ -33,6 +33,24 @@
           </a>
         </li>
 
+        <!-- Dropdown: Mundo -->
+        {% set grupo_mundo = endpoint in ["mapas", "detalhe_local", "novo_local", "editar_local"] %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if grupo_mundo %}active{% endif %}"
+             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+             {% if grupo_mundo %}aria-current="true"{% endif %}>
+            <i class="bi bi-globe-americas me-1" aria-hidden="true"></i>Mundo
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item {% if endpoint == 'mapas' %}active{% endif %}" href="{{ url_for('mapas') }}"
+                 {% if endpoint == 'mapas' %}aria-current="page"{% endif %}>
+                <i class="bi bi-map me-2" aria-hidden="true"></i>Mapas &amp; Locações
+              </a>
+            </li>
+          </ul>
+        </li>
+
       </ul>
     </div><!-- /navbar-collapse -->
 
