@@ -58,12 +58,20 @@
 
             <p id="countdown-label" class="subtitulo-tematico mb-3">
               <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>
-              <span id="countdown-data-texto">Carregando data...</span>
+              <span id="countdown-data-texto">
+                {% if proxima %}
+                  Próxima sessão: {{ proxima_label }} &mdash;
+                  <a href="{{ url_for('detalhe_sessao', id=proxima.id) }}">{{ proxima.titulo }}</a>
+                {% else %}
+                  Nenhuma sessão agendada
+                {% endif %}
+              </span>
             </p>
 
-            <!-- Display da contagem regressiva -->
+            <!-- Display da contagem regressiva (static/js/countdown.js lê data-proxima) -->
             <div class="d-flex justify-content-center align-items-start gap-2 gap-sm-3 mb-3"
                  id="countdown"
+                 {% if proxima %}data-proxima="{{ proxima.data.strftime('%Y-%m-%dT%H:%M:%S') }}"{% endif %}
                  aria-live="polite"
                  aria-atomic="true"
                  aria-label="Contagem regressiva para a próxima sessão">
@@ -107,9 +115,7 @@
 
 
   <!-- ═══════════════════════════════════════════════════════════
-       DESTAQUES DO MUNDO
-       Populado dinamicamente por js/destaques.js a partir dos
-       dados em js/data/sessoes.js, personagens.js e locais.js
+       DESTAQUES DO MUNDO — dados vindos do banco (rota index)
        ═══════════════════════════════════════════════════════════ -->
   <section class="secao" id="destaques" aria-label="Destaques do mundo">
     <div class="container">
@@ -118,57 +124,96 @@
 
       <div class="row g-4" id="cards-destaques">
 
-        <!-- Card 1: Capítulo em destaque — populado por destaques.js -->
+        <!-- Card 1: Capítulo em destaque -->
+        {% if capitulo_destaque %}
         <div class="col-12 col-sm-6 col-lg-4 d-flex">
-          <div class="card-portal destaque-card w-100">
-            <!-- JS injeta aqui -->
-            <div class="placeholder-img placeholder-img-md" aria-label="Carregando capítulo">
-              <i class="bi bi-book" style="font-size:2rem;" aria-hidden="true"></i>
-            </div>
-            <div class="p-3">
-              <div class="destaque-tag">
+          <div class="card-portal destaque-card w-100 d-flex flex-column">
+            {% if capitulo_destaque.local.mapa %}
+              <img src="{{ url_for('imagem', id=capitulo_destaque.local.mapa_id) }}" alt="Mapa de {{ capitulo_destaque.local.pais }}" class="w-100" style="height:180px;object-fit:cover;border-bottom:var(--borda);" loading="lazy" />
+            {% else %}
+              <div class="placeholder-img placeholder-img-md" aria-label="Capa do capítulo {{ capitulo_destaque.local.pais }}">
+                <i class="bi bi-book" style="font-size:2.5rem;" aria-hidden="true"></i>
+              </div>
+            {% endif %}
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="destaque-tag mb-2">
                 <i class="bi bi-bookmark-fill me-1" aria-hidden="true"></i>Último Capítulo
               </div>
-              <p class="card-text mt-2" style="color:var(--cor-tinta-suave);font-style:italic;">Carregando…</p>
+              <h3 class="card-title mb-1">{{ capitulo_destaque.titulo }}</h3>
+              <p class="destaque-local mb-2">
+                <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ capitulo_destaque.local.pais }}
+              </p>
+              <p class="card-text flex-grow-1">{{ ultima_sessao.titulo if ultima_sessao else "" }}</p>
+              <a href="{{ url_for('sessoes', capitulo=capitulo_destaque.id, _anchor='cap-%d'|format(capitulo_destaque.id)) }}" class="btn-portal-secundario d-inline-block mt-3 align-self-start">
+                <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>Ver Crônicas
+              </a>
             </div>
           </div>
         </div>
+        {% endif %}
 
-        <!-- Card 2: Personagem em destaque — populado por destaques.js -->
+        <!-- Card 2: Personagem em destaque -->
+        {% if personagem_destaque %}
+        {% set pj = personagem_destaque %}
         <div class="col-12 col-sm-6 col-lg-4 d-flex">
-          <div class="card-portal destaque-card w-100">
-            <div class="placeholder-img placeholder-img-md" aria-label="Carregando personagem">
-              <i class="bi bi-person-badge" style="font-size:2rem;" aria-hidden="true"></i>
-            </div>
-            <div class="p-3">
-              <div class="destaque-tag">
+          <div class="card-portal destaque-card w-100 d-flex flex-column">
+            {% if pj.avatar %}
+              <img src="{{ url_for('imagem', id=pj.avatar_id) }}" alt="Avatar de {{ pj.nome }}" class="w-100" style="height:180px;object-fit:cover;border-bottom:var(--borda);" loading="lazy" />
+            {% else %}
+              <div class="placeholder-img placeholder-img-md" aria-label="Avatar de {{ pj.nome }}">
+                <i class="bi bi-person-badge" style="font-size:2.5rem;" aria-hidden="true"></i>
+              </div>
+            {% endif %}
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="destaque-tag mb-2">
                 <i class="bi bi-person-fill me-1" aria-hidden="true"></i>Investigador em Destaque
               </div>
-              <p class="card-text mt-2" style="color:var(--cor-tinta-suave);font-style:italic;">Carregando…</p>
+              <h3 class="card-title mb-1">{{ pj.nome }}</h3>
+              <p class="destaque-local mb-2">
+                <span class="badge-status {{ badge_status.get(pj.status, 'badge-vivo') }}">{{ pj.status }}</span>
+                <span class="ms-2" style="font-size:0.85rem;color:var(--cor-tinta-media);">{{ pj.ocupacao }}</span>
+              </p>
+              <p class="card-text flex-grow-1">{{ pj.bio_curta }}</p>
+              <a href="{{ url_for('detalhe_personagem', id=pj.id) }}" class="btn-portal-secundario d-inline-block mt-3 align-self-start">
+                <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>Ver Ficha
+              </a>
             </div>
           </div>
         </div>
+        {% endif %}
 
-        <!-- Card 3: Local em destaque — populado por destaques.js -->
+        <!-- Card 3: Local em destaque -->
+        {% if local_destaque %}
         <div class="col-12 col-sm-6 col-lg-4 d-flex">
-          <div class="card-portal destaque-card w-100">
-            <div class="placeholder-img placeholder-img-md" aria-label="Carregando locação">
-              <i class="bi bi-map" style="font-size:2rem;" aria-hidden="true"></i>
-            </div>
-            <div class="p-3">
-              <div class="destaque-tag">
+          <div class="card-portal destaque-card w-100 d-flex flex-column">
+            {% if local_destaque.mapa %}
+              <img src="{{ url_for('imagem', id=local_destaque.mapa_id) }}" alt="Mapa de {{ local_destaque.pais }}" class="w-100" style="height:180px;object-fit:cover;border-bottom:var(--borda);" loading="lazy" />
+            {% else %}
+              <div class="placeholder-img placeholder-img-md" aria-label="Mapa de {{ local_destaque.pais }}">
+                <i class="bi bi-map" style="font-size:2.5rem;" aria-hidden="true"></i>
+              </div>
+            {% endif %}
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="destaque-tag mb-2">
                 <i class="bi bi-globe-americas me-1" aria-hidden="true"></i>Próxima Locação
               </div>
-              <p class="card-text mt-2" style="color:var(--cor-tinta-suave);font-style:italic;">Carregando…</p>
+              <h3 class="card-title mb-1">{{ local_destaque.pais }}</h3>
+              <p class="destaque-local mb-2">
+                <i class="bi bi-buildings me-1" aria-hidden="true"></i>{{ local_destaque.cidade }}
+              </p>
+              <p class="card-text flex-grow-1">{{ local_destaque.descricao|truncate(120) }}</p>
+              <a href="{{ url_for('detalhe_local', id=local_destaque.id) }}" class="btn-portal-secundario d-inline-block mt-3 align-self-start">
+                <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>Ver Locação
+              </a>
             </div>
           </div>
         </div>
+        {% endif %}
 
       </div><!-- /row#cards-destaques -->
 
     </div><!-- /container -->
   </section>
-
 
   <!-- ═══════════════════════════════════════════════════════════
        ROLADOR DE DADOS (Widget JS)

@@ -130,6 +130,15 @@ class Sessao(db.Model):
         return [b.strip().replace("\n", " ") for b in blocos if b.strip()]
 
     @classmethod
+    def ultima(cls):
+        """Sessão mais recente que já aconteceu (ou None)."""
+        return (
+            cls.query.filter(cls.data < datetime.now())
+            .order_by(cls.data.desc())
+            .first()
+        )
+
+    @classmethod
     def proxima(cls):
         """Primeira sessão com data a partir de agora (ou None)."""
         return (

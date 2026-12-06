@@ -1,10 +1,8 @@
 (function () {
   'use strict';
 
-  // ─── ⚙️  CONFIGURAÇÃO — edite aqui ────────────────────────────────────────
-  const PROXIMA_SESSAO = '2026-10-19T20:00:00';
-  const LABEL_DATA     = 'Próxima sessão: 19 de Outubro de 2026, às 20h00';
-  // ──────────────────────────────────────────────────────────────────────────
+  // A data da próxima sessão vem do banco: o template home.html a coloca no
+  // atributo data-proxima do elemento #countdown (formato AAAA-MM-DDTHH:MM:SS).
 
   function pad(n) {
     return String(n).padStart(2, '0');
@@ -32,7 +30,6 @@
     const elMinutos  = document.getElementById('countdown-minutos');
     const elSegundos = document.getElementById('countdown-segundos');
     const elMensagem = document.getElementById('countdown-mensagem');
-    const elLabel    = document.getElementById('countdown-data-texto');
     const elWidget   = document.getElementById('countdown');
 
     if (!elDias) return;
@@ -58,19 +55,27 @@
     elMinutos.textContent  = pad(dados.minutos);
     elSegundos.textContent = pad(dados.segundos);
 
-    if (elWidget) elWidget.classList.remove('countdown--expirado');
-
-    if (elLabel)    elLabel.textContent    = LABEL_DATA;
+    if (elWidget)   elWidget.classList.remove('countdown--expirado');
     if (elMensagem) elMensagem.textContent = '';
   }
 
   function iniciarContagem() {
-    if (!document.getElementById('countdown-dias')) return;
+    const elWidget = document.getElementById('countdown');
+    if (!elWidget || !document.getElementById('countdown-dias')) return;
 
-    const dataAlvo = new Date(PROXIMA_SESSAO);
+    const proxima = elWidget.getAttribute('data-proxima');
+    if (!proxima) {
+      const elMensagem = document.getElementById('countdown-mensagem');
+      if (elMensagem) {
+        elMensagem.textContent = 'Cadastre a próxima sessão em Crônicas para iniciar a contagem.';
+      }
+      return;
+    }
+
+    const dataAlvo = new Date(proxima);
 
     if (isNaN(dataAlvo.getTime())) {
-      console.error('[countdown.js] Data inválida em PROXIMA_SESSAO:', PROXIMA_SESSAO);
+      console.error('[countdown.js] Data inválida em data-proxima:', proxima);
       return;
     }
 

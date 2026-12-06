@@ -42,6 +42,10 @@ ICONE_TIPO = {
     "PNJ": "bi-person-lines-fill",
     "Antagonista": "bi-person-x-fill",
 }
+MESES = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+]
 
 
 @app.context_processor
@@ -58,7 +62,40 @@ def variaveis_globais():
 
 @app.route("/")
 def index():
-    return render_template("home.html")
+    proxima = Sessao.proxima()
+    proxima_label = None
+    if proxima:
+        d = proxima.data
+        proxima_label = f"{d.day} de {MESES[d.month - 1]} de {d.year}, às {d:%Hh%M}"
+
+    # Último capítulo jogado = capítulo da sessão mais recente que já ocorreu
+    ultima_sessao = Sessao.ultima()
+    capitulos = Capitulo.ordenados()
+    capitulo_destaque = ultima_sessao.capitulo if ultima_sessao else (capitulos[0] if capitulos else None)
+
+    # Próxima locação = local do capítulo seguinte ao capítulo em destaque
+    local_destaque = None
+    if capitulo_destaque in capitulos:
+        posicao = capitulos.index(capitulo_destaque)
+        if posicao + 1 < len(capitulos):
+            local_destaque = capitulos[posicao + 1].local
+    if local_destaque is None:
+        local_destaque = Local.query.order_by(Local.id).first()
+
+    personagem_destaque = (
+        Personagem.query.filter_by(tipo="PJ").order_by(Personagem.id).first()
+        or Personagem.query.order_by(Personagem.id).first()
+    )
+
+    return render_template(
+        "home.html",
+        proxima=proxima,
+        proxima_label=proxima_label,
+        capitulo_destaque=capitulo_destaque,
+        ultima_sessao=ultima_sessao,
+        personagem_destaque=personagem_destaque,
+        local_destaque=local_destaque,
+    )
 
 
 @app.route("/imagens/<int:id>")
