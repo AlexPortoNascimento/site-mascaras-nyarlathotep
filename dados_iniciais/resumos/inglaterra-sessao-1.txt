@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_INGLATERRA_S1 = `Após os horrores de Nova York, os investigadores permaneceram cerca de um mês nos Estados Unidos, recuperando-se fisicamente dos ferimentos, tentando recompor a sanidade e estudando os tomos e documentos que haviam reunido. Somente depois desse período decidiram retomar a trilha da Expedição Carlyle.
+Após os horrores de Nova York, os investigadores permaneceram cerca de um mês nos Estados Unidos, recuperando-se fisicamente dos ferimentos, tentando recompor a sanidade e estudando os tomos e documentos que haviam reunido. Somente depois desse período decidiram retomar a trilha da Expedição Carlyle.
 
 A viagem até a Inglaterra foi tudo menos direta. Seguiram primeiro para o México e, a partir de lá, Marina pilotou o avião do grupo até uma pequena ilha no Atlântico, onde aguardaram uma forma legal de entrar no Reino Unido. Por fim, embarcaram em um navio cargueiro e chegaram ao porto de Liverpool. Na alfândega britânica, foram revistados e tiveram quase todas as armas confiscadas, sendo autorizados a manter apenas uma espingarda, registrada como equipamento de caça.
 
@@ -25,4 +16,4 @@ Após a entrevista, Gavigan conduziu os investigadores por um longo e entediante
 
     "Espero que vocês tenham um destino diferente do de seu amigo."
 
-Assim se encerrou a primeira etapa em Londres: com novas informações, mais dúvidas, e a sensação crescente de que a Inglaterra escondia segredos tão perigosos quanto os que haviam deixado para trás.`;
+Assim se encerrou a primeira etapa em Londres: com novas informações, mais dúvidas, e a sensação crescente de que a Inglaterra escondia segredos tão perigosos quanto os que haviam deixado para trás.

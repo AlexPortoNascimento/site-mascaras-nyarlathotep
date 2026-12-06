@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_NOVA_YORK_S5 = `Na calada da madrugada, os investigadores invadiram a Casa Ju-Ju, prontos para confrontar os segredos ocultos por trás da fachada da loja de Silas N’Kwane. Mantiveram Silas como refém, tentando extrair informações sobre o culto da Língua Sangrenta, mas suas tentativas foram infrutíferas — o antiquário permaneceu em silêncio, tomado por um medo que parecia maior do que a própria dor.
+Na calada da madrugada, os investigadores invadiram a Casa Ju-Ju, prontos para confrontar os segredos ocultos por trás da fachada da loja de Silas N’Kwane. Mantiveram Silas como refém, tentando extrair informações sobre o culto da Língua Sangrenta, mas suas tentativas foram infrutíferas — o antiquário permaneceu em silêncio, tomado por um medo que parecia maior do que a própria dor.
 
 Durante a investigação da loja, o grupo encontrou uma passagem oculta para o porão e, junto a ela, o livro-caixa da Casa Ju-Ju, que revelava pagamentos semanais a “WR” — Walter Robson, o capitão de polícia. Com isso, a conexão entre o culto e a corrupção policial se confirmava.
 
@@ -28,4 +19,4 @@ Os feridos foram levados ao hospital. A base do culto foi destruída. Provas de 
 O grupo sente que ainda está sendo observado. A sensação de que o culto não acabou — apenas recuou. Que outros rostos ainda espreitam nas sombras.
 
 O caso Jackson Elias pode estar encerrado.
-Mas o verdadeiro horror está apenas começando.`;
+Mas o verdadeiro horror está apenas começando.

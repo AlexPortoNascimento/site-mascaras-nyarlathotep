@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_PERU_S1 = `Cinco intrépidos investigadores decidiram responder ao chamado de Augustus Larkin para ir ao Peru e encontrá-lo em Lima. Eles vão em busca de uma pirâmide a muito tempo perdida na história, para conseguir artefatos e novas histórias nos altiplanos peruanos.
+Cinco intrépidos investigadores decidiram responder ao chamado de Augustus Larkin para ir ao Peru e encontrá-lo em Lima. Eles vão em busca de uma pirâmide a muito tempo perdida na história, para conseguir artefatos e novas histórias nos altiplanos peruanos.
 
 Ao chegarem em Lima, essas cinco pessoas se encontraram com Larkin em um restaurante chamado "Bar Cordano". Ele estava acompanhado de uma pessoa com cara de poucos amigos, de Mendonza, e também de um homem negro americano, Jesse Hughes.
 
@@ -33,4 +24,4 @@ As últimas palavras de Sanchez são sobre o papel com as anotações de Rizo a 
 
 Figueroa foi um espanhol de 1543 que, no final de sua vida, relatou suas aventuras descrevendo a mesma pirâmide que os investigadores procuram. Ele cita nomes — entre eles, de Mendonza. Em seu relato, conta como interferiram em algo que talvez não devessem: quebraram um selo dourado e aquilo libertou uma praga que consumiu seus colegas.
 
-Marina e Jackson Elias então descem novamente e encontram uma caixa com um item que remetia aos artefatos mostrados por Larkin no jantar do dia anterior. Os investigadores agora possuem um artefato dourado, um professor suturado no chão da universidade e novos traumas para levar pelo resto da campanha.`;
+Marina e Jackson Elias então descem novamente e encontram uma caixa com um item que remetia aos artefatos mostrados por Larkin no jantar do dia anterior. Os investigadores agora possuem um artefato dourado, um professor suturado no chão da universidade e novos traumas para levar pelo resto da campanha.

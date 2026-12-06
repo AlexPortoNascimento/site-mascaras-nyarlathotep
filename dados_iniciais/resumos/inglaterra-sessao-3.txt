@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_INGLATERRA_S3 = `Os investigadores ficaram perplexos com a reação repentina de Claire. Marina tentou confrontá-la com dureza, sem muito efeito, enquanto Amélie utilizou seus conhecimentos de psicologia para acalmá-la. Após algum tempo, Claire recuperou o controle, embora permanecesse com os nervos à flor da pele.
+Os investigadores ficaram perplexos com a reação repentina de Claire. Marina tentou confrontá-la com dureza, sem muito efeito, enquanto Amélie utilizou seus conhecimentos de psicologia para acalmá-la. Após algum tempo, Claire recuperou o controle, embora permanecesse com os nervos à flor da pele.
 
 Marina e Tonho passaram a saquear o local, recolhendo tudo que parecia útil ou valioso, como adagas e estátuas menores, enquanto Claire guardava os tomos encontrados. Com muitas informações novas em mãos, o grupo decidiu se reunir em um local seguro para discutir as descobertas e planejar os próximos passos. Concluíram que deveriam investigar Myles Shipley, já que os quadros vistos no porão de Edward Gavigan eram perturbadoramente semelhantes às suas obras.
 
@@ -23,4 +14,4 @@ Sem perceber a ausência de Claire, o restante do grupo encerrou a visita e saiu
 
 O som dos disparos levou o grupo de volta à casa. Após arrombarem a porta, enfrentaram a criatura em um combate violento. O monstro feriu gravemente Jaskiel com uma mordida devastadora, e o veneno agravou ainda mais a lesão. Com dificuldade, os investigadores conseguiram subjugar a criatura. Amélie prestou os primeiros socorros às pressas, ainda em choque.
 
-Carregando Jaskiel desacordado e ajudando Claire a caminhar, o grupo se viu em uma rua deserta, cercado pelo silêncio da noite e pela lembrança do horror que haviam presenciado. E, quando pensaram que o pior havia passado, Tonho e Amélie sentiram um forte cheiro de cabelo queimado. Uma névoa começou a se aproximar, e ambos passaram a se sentir sufocados, como se algo invisível estivesse invadindo seus pulmões.`;
+Carregando Jaskiel desacordado e ajudando Claire a caminhar, o grupo se viu em uma rua deserta, cercado pelo silêncio da noite e pela lembrança do horror que haviam presenciado. E, quando pensaram que o pior havia passado, Tonho e Amélie sentiram um forte cheiro de cabelo queimado. Uma névoa começou a se aproximar, e ambos passaram a se sentir sufocados, como se algo invisível estivesse invadindo seus pulmões.

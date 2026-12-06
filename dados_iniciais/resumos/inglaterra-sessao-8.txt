@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_INGLATERRA_S8 = `Após o caos e o fogo em Derby, os investigadores desembarcaram em Edale e seguiram de carroça para Lesser Edale, um vilarejo rural isolado, cercado por colinas e mergulhado na persistente chuva inglesa. O cenário de casas de pedra e lama nas botas logo se revelou o palco de um horror mais folclórico, porém não menos brutal.
+Após o caos e o fogo em Derby, os investigadores desembarcaram em Edale e seguiram de carroça para Lesser Edale, um vilarejo rural isolado, cercado por colinas e mergulhado na persistente chuva inglesa. O cenário de casas de pedra e lama nas botas logo se revelou o palco de um horror mais folclórico, porém não menos brutal.
 
 Na taverna Laughing Horse Inn, entre cervejas quentes e diálogos com figuras locais peculiares — incluindo um simpatizante nazista e uma idosa observadora — o grupo colheu os primeiros rumores: duas pessoas foram dilaceradas por uma "besta" e uivos aterrorizantes preenchem as noites de lua cheia. A autoridade local, o Condestável Hubert Tumwell, apresentou-se como um homem incompetente e desinteressado, insistindo que o abate de um cão grande teria resolvido o caso — uma explicação que não convenceu ninguém, mas que parece servir aos interesses de silenciamento da vila.
 
@@ -17,4 +8,4 @@ Ao cair da noite, a atmosfera em Lesser Edale tornou-se ainda mais opressiva. O 
 
 O mistério convergiu para a figura de Lawrence Vane que, após ser mencionado por Marina em uma conversa com o condestável, surgiu pessoalmente para confrontar os investigadores. Com uma cortesia que beira a ameaça, Lawrence convidou o grupo para um jantar formal no castelo da família na noite seguinte.
 
-Com a promessa de serem buscados às 17h45, os investigadores agora se preparam para entrar na toca do lobo. Entre maldições de sangue, o cheiro de prata e o silêncio cúmplice dos camponeses, o grupo percebe que, em Lesser Edale, o passado da família Vane esconde segredos tão antigos quanto as pedras que sustentam suas muralhas.`;
+Com a promessa de serem buscados às 17h45, os investigadores agora se preparam para entrar na toca do lobo. Entre maldições de sangue, o cheiro de prata e o silêncio cúmplice dos camponeses, o grupo percebe que, em Lesser Edale, o passado da família Vane esconde segredos tão antigos quanto as pedras que sustentam suas muralhas.

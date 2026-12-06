@@ -1,0 +1,161 @@
+[
+  {
+    "local": "peru",
+    "titulo": "Prólogo — Lima, Peru",
+    "ordem": 1,
+    "sessoes": [
+      {
+        "data": "2026-10-05T20:00",
+        "titulo": "Sessão 1 — O Chamado de Lima",
+        "resumo_arquivo": "peru-sessao-1.txt"
+      },
+      {
+        "data": "2026-10-19T20:00",
+        "titulo": "Sessão 2 — O Verme e o Selo",
+        "resumo_arquivo": "peru-sessao-2.txt"
+      }
+    ]
+  },
+  {
+    "local": "nova-york",
+    "titulo": "Capítulo I — Nova Iorque, EUA",
+    "ordem": 2,
+    "sessoes": [
+      {
+        "data": "2026-11-02T20:00",
+        "titulo": "Sessão 3 — A Morte de Jackson Elias",
+        "resumo_arquivo": "nova-york-sessao-1.txt"
+      },
+      {
+        "data": "2026-11-16T20:00",
+        "titulo": "Sessão 4 — Pistas nas Sombras de Nova York",
+        "resumo_arquivo": "nova-york-sessao-2.txt"
+      },
+      {
+        "data": "2026-11-30T20:00",
+        "titulo": "Sessão 5 — O Testamento e o Harlem",
+        "resumo_arquivo": "nova-york-sessao-3.txt"
+      },
+      {
+        "data": "2026-12-14T20:00",
+        "titulo": "Sessão 6 — A Estrada e o Capitão Robson",
+        "resumo_arquivo": "nova-york-sessao-4.txt"
+      },
+      {
+        "data": "2026-12-28T20:00",
+        "titulo": "Sessão 7 — A Invasão da Casa Ju-Ju",
+        "resumo_arquivo": "nova-york-sessao-5.txt"
+      },
+      {
+        "data": "2027-01-11T20:00",
+        "titulo": "Sessão 8 — Erica Carlyle e os Segredos da Expedição",
+        "resumo_arquivo": "nova-york-sessao-6.txt"
+      }
+    ]
+  },
+  {
+    "local": "inglaterra",
+    "titulo": "Capítulo II — Londres, Inglaterra",
+    "ordem": 3,
+    "sessoes": [
+      {
+        "data": "2027-01-25T20:00",
+        "titulo": "Sessão 9 — A Chegada a Londres",
+        "resumo_arquivo": "inglaterra-sessao-1.txt"
+      },
+      {
+        "data": "2027-02-08T20:00",
+        "titulo": "Sessão 10 — A Fundação Penhew",
+        "resumo_arquivo": "inglaterra-sessao-2.txt"
+      },
+      {
+        "data": "2027-02-22T20:00",
+        "titulo": "Sessão 11 — Os Nervos à Flor da Pele",
+        "resumo_arquivo": "inglaterra-sessao-3.txt"
+      },
+      {
+        "data": "2027-03-08T20:00",
+        "titulo": "Sessão 12 — A Criatura das Névoas",
+        "resumo_arquivo": "inglaterra-sessao-4.txt"
+      },
+      {
+        "data": "2027-03-22T20:00",
+        "titulo": "Sessão 13 — O Equipamento do Navio Suspeito",
+        "resumo_arquivo": "inglaterra-sessao-5.txt"
+      },
+      {
+        "data": "2027-04-05T20:00",
+        "titulo": "Sessão 14 — O Blue Pyramid Club",
+        "resumo_arquivo": "inglaterra-sessao-6.txt"
+      },
+      {
+        "data": "2027-04-19T20:00",
+        "titulo": "Sessão 15 — Yalesha e as Fornalhas",
+        "resumo_arquivo": "inglaterra-sessao-7.txt"
+      },
+      {
+        "data": "2027-05-03T20:00",
+        "titulo": "Sessão 16 — O Horror em Lesser Edale",
+        "resumo_arquivo": "inglaterra-sessao-8.txt"
+      },
+      {
+        "data": "2027-05-17T20:00",
+        "titulo": "Sessão 17 — Prata e Preparativos",
+        "resumo_arquivo": "inglaterra-sessao-9.txt"
+      },
+      {
+        "data": "2027-05-31T20:00",
+        "titulo": "Sessão 18 — Mam Tor e o Buraco sem Fundo",
+        "resumo_arquivo": "inglaterra-sessao-10.txt"
+      }
+    ]
+  },
+  {
+    "local": "egito",
+    "titulo": "Capítulo III — Cairo, Egito",
+    "ordem": 4,
+    "sessoes": [
+      {
+        "data": "2027-06-14T20:00",
+        "titulo": "Sessão 19 — O Agente Soviético e a Fuga para o Egito",
+        "resumo_arquivo": "egito-sessao-1.txt"
+      }
+    ]
+  },
+  {
+    "local": "quenia",
+    "titulo": "Capítulo IV — Nairóbi, Quênia",
+    "ordem": 5,
+    "sessoes": [
+      {
+        "data": null,
+        "titulo": "Sessão 20 — A ser jogada",
+        "resumo": "Esta sessão ainda não foi jogada."
+      }
+    ]
+  },
+  {
+    "local": "australia",
+    "titulo": "Capítulo V — Austrália",
+    "ordem": 6,
+    "sessoes": [
+      {
+        "data": null,
+        "titulo": "Sessão — A ser jogada",
+        "resumo": "Esta sessão ainda não foi jogada."
+      }
+    ]
+  },
+  {
+    "local": "china",
+    "titulo": "Capítulo VI — Xangai, China",
+    "ordem": 7,
+    "sessoes": [
+      {
+        "data": null,
+        "titulo": "Sessão — A ser jogada",
+        "resumo": "Esta sessão ainda não foi jogada."
+      }
+    ]
+  }
+]

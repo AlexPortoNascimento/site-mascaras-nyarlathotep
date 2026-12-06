@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_NOVA_YORK_S3 = `Os investigadores participaram do funeral de Jackson Elias, que ocorreu em clima sombrio e reservado. Após a cerimônia, foram convocados para a leitura de seu testamento pelo advogado Carlton Ramsey, que enfatizou ser de grande interesse deles.
+Os investigadores participaram do funeral de Jackson Elias, que ocorreu em clima sombrio e reservado. Após a cerimônia, foram convocados para a leitura de seu testamento pelo advogado Carlton Ramsey, que enfatizou ser de grande interesse deles.
 
 Em seguida, entraram em contato com Rebecca Shosenburg, jornalista do New York Times, que se mostrou interessada no caso de Hilton Adams e compartilhou informações relevantes sobre a prisão e possível inocência dele.
 
@@ -21,4 +12,4 @@ Durante o trajeto de volta, na estrada, foram atacados por três cultistas masca
 
 Ao examinarem os corpos, encontraram máscaras ritualísticas e uma tatuagem estranha no pulso dos cultistas — indicando sua ligação com o culto da Língua Sangrenta.
 
-No final do confronto, a polícia chegou ao local, encontrando a cena do ataque e os corpos dos agressores. O envolvimento das autoridades no incidente pode complicar (ou facilitar) os próximos passos.`;
+No final do confronto, a polícia chegou ao local, encontrando a cena do ataque e os corpos dos agressores. O envolvimento das autoridades no incidente pode complicar (ou facilitar) os próximos passos.

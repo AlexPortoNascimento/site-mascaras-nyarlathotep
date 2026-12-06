@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_INGLATERRA_S6 = `O grupo passa a observar o Blue Pyramid Club, percebendo que a entrada se dá por uma pequena porta que leva a uma escada, vigiada por um segurança carrancudo. Notam também um bom fluxo de pessoas entrando e saindo durante a noite.
+O grupo passa a observar o Blue Pyramid Club, percebendo que a entrada se dá por uma pequena porta que leva a uma escada, vigiada por um segurança carrancudo. Notam também um bom fluxo de pessoas entrando e saindo durante a noite.
 
 Chega então o momento de entrar. O grupo se divide: Claire, Tonho e Marina ficam em observação no carro, enquanto Jaskiel e Amélie — mais bem-apessoados — entram no local.
 
@@ -21,4 +12,4 @@ Mais tarde, Jaskiel informa ao grupo sobre um encontro marcado por uma das danç
 
 Próximo à meia-noite, com parte do grupo do lado de fora e Claire ainda no interior do clube, organizam um plano de cobertura. Jaskiel encontra Yalesha, que revela informações importantes: ela teme a Irmandade do Faraó Sombrio, relata a morte brutal de seu namorado após um conflito com um cultista e afirma que o grupo possui muitos olhos e ouvidos espalhados.
 
-Yalesha também descreve um padrão preocupante: uma vez por mês, por volta da meia-noite, um caminhão para próximo ao clube e cerca de vinte clientes — membros da irmandade — entram nele, liderados por Zhara Shafik, partindo para um destino desconhecido fora de Londres. Ela reforça que Zhara controla o clube e que o dono teme sua influência.`;
+Yalesha também descreve um padrão preocupante: uma vez por mês, por volta da meia-noite, um caminhão para próximo ao clube e cerca de vinte clientes — membros da irmandade — entram nele, liderados por Zhara Shafik, partindo para um destino desconhecido fora de Londres. Ela reforça que Zhara controla o clube e que o dono teme sua influência.

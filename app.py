@@ -9,6 +9,8 @@ from flask import Flask, render_template, request
 
 from config import config
 from logs import configura_logging
+from models import db
+from seed import popula_banco
 
 ambiente = os.environ.get("APP_ENV", "development")
 
@@ -20,6 +22,12 @@ if not app.config["SECRET_KEY"]:
 
 configura_logging(app)
 app.logger.info("Aplicação iniciada (ambiente=%s, debug=%s)", ambiente, app.config["DEBUG"])
+
+db.init_app(app)
+
+with app.app_context():
+    db.create_all()     # cria as tabelas que ainda não existem
+    popula_banco()      # carga inicial (só se o banco estiver vazio)
 
 
 @app.context_processor

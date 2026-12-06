@@ -1,13 +1,4 @@
-/**
- * js/data/resumos/peru-sessao-1.js
- *
- * Resumo da Sessão 1 — Prólogo (Peru)
- * Escreva o texto normalmente entre as crases.
- * Parágrafos separados por linha em branco aparecem automaticamente.
- */
-
-// eslint-disable-next-line no-unused-vars
-const RESUMO_INGLATERRA_S2 = `Após saírem da Fundação Penhew, se sentindo ameaçados pelas palavras finais de Edward Gavigan. Os investigadores retornaram ao seu simples hotel em Londres. Lá, reuniram-se para discutir os próximos passos e chegaram a uma conclusão clara: a Fundação precisava ser investigada a fundo.
+Após saírem da Fundação Penhew, se sentindo ameaçados pelas palavras finais de Edward Gavigan. Os investigadores retornaram ao seu simples hotel em Londres. Lá, reuniram-se para discutir os próximos passos e chegaram a uma conclusão clara: a Fundação precisava ser investigada a fundo.
 
 O grupo passou um longo tempo planejando. Relembraram cada detalhe da primeira visita, discutiram possíveis rotas, comportamentos da equipe e definiram objetivos claros para uma futura invasão. Decidiram, inicialmente, agir de forma discreta, usando a prerrogativa de serem apenas apoiadores da Fundação. Para isso, pagaram 10 libras, garantindo o direito de utilizar o espaço de estudos por um ano.
 
@@ -33,4 +24,4 @@ Nesse momento, Claire entrou em um surto de violência. Em sua mente, a verdade 
 
 Esse deus que na verdade se chama:
 
-Nyarlathotep.`;
+Nyarlathotep.
