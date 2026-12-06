@@ -103,7 +103,16 @@
               <div class="ficha-habilidade">
                 <div class="ficha-hab-header">
                   <span class="ficha-hab-nome">{{ h.nome }}</span>
-                  <span class="ficha-hab-valor">{{ h.valor }}%</span>
+                  <span class="d-flex align-items-center gap-2">
+                    <span class="ficha-hab-valor">{{ h.valor }}%</span>
+                    <form method="post" action="{{ url_for('deletar_habilidade', id=h.id) }}" class="d-inline"
+                          data-confirmar="Remover a habilidade {{ h.nome }}?">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn-portal-perigo btn-sm-portal" aria-label="Remover {{ h.nome }}" title="Remover">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                      </button>
+                    </form>
+                  </span>
                 </div>
                 <div class="ficha-hab-barra-bg" role="progressbar" aria-valuenow="{{ h.valor }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ h.nome }}: {{ h.valor }}%">
                   <div class="ficha-hab-barra" style="width:{{ [h.valor, 100]|min }}%"></div>
@@ -113,6 +122,24 @@
               <p style="color:var(--cor-tinta-suave);font-style:italic;">Nenhuma habilidade cadastrada.</p>
             {% endfor %}
           </div>
+
+          <!-- Nova habilidade (HabilidadeForm) -->
+          <form method="POST" action="{{ url_for('nova_habilidade', id=p.id) }}" class="form-portal mt-3" novalidate>
+            {{ form_habilidade.hidden_tag() }}
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-sm-6">
+                {{ form_habilidade.nome.label(class="form-label rolador-label") }}
+                {{ form_habilidade.nome(class="form-control", placeholder="Ex.: Ocultismo") }}
+              </div>
+              <div class="col-6 col-sm-3">
+                {{ form_habilidade.valor.label(class="form-label rolador-label") }}
+                {{ form_habilidade.valor(class="form-control", min=0, max=99) }}
+              </div>
+              <div class="col-6 col-sm-3">
+                {{ form_habilidade.enviar(class="btn-portal-primario w-100") }}
+              </div>
+            </div>
+          </form>
 
         </article>
       </div>

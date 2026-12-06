@@ -79,3 +79,9 @@ class PersonagemForm(FlaskForm):
 
     arquivo_avatar = FileField("Avatar (imagem)", validators=[FileAllowed(EXTENSOES_IMAGEM, MSG_IMAGEM)])
     enviar = SubmitField("Salvar")
+
+
+class HabilidadeForm(FlaskForm):
+    nome = StringField("Habilidade", validators=[DataRequired(), Length(max=60)])
+    valor = campo_numero("Valor (%)", 0, 99, 50)
+    enviar = SubmitField("Adicionar")

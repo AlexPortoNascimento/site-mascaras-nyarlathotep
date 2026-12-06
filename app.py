@@ -12,9 +12,9 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.utils import secure_filename
 
 from config import config
-from forms import LocalForm, PersonagemForm
+from forms import HabilidadeForm, LocalForm, PersonagemForm
 from logs import configura_logging
-from models import TIPOS_PERSONAGEM, Capitulo, Imagem, Local, Personagem, Sessao, db
+from models import TIPOS_PERSONAGEM, Capitulo, Habilidade, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
 
 ambiente = os.environ.get("APP_ENV", "development")
@@ -254,7 +254,7 @@ def personagens():
 @app.route("/personagens/<int:id>")
 def detalhe_personagem(id):
     p = db.get_or_404(Personagem, id)
-    return render_template("personagens/detalhe.html", p=p)
+    return render_template("personagens/detalhe.html", p=p, form_habilidade=HabilidadeForm())
 
 
 @app.route("/personagens/novo", methods=["GET", "POST"])
@@ -303,6 +303,37 @@ def deletar_personagem(id):
     app.logger.warning("Personagem removido: id=%s nome=%r", id, nome)
     flash(f"Personagem \"{nome}\" removido.", "warning")
     return redirect(url_for("personagens"))
+
+
+@app.route("/personagens/<int:id>/habilidades", methods=["POST"])
+def nova_habilidade(id):
+    personagem = db.get_or_404(Personagem, id)
+    form = HabilidadeForm()
+    if form.validate_on_submit():
+        habilidade = Habilidade(nome=form.nome.data, valor=form.valor.data, personagem=personagem)
+        db.session.add(habilidade)
+        db.session.commit()
+        app.logger.info("Habilidade criada: id=%s %r=%s personagem_id=%s",
+                        habilidade.id, habilidade.nome, habilidade.valor, id)
+        flash(f"Habilidade \"{habilidade.nome}\" adicionada.", "success")
+    else:
+        # o formulário fica na ficha: os erros voltam como mensagens flash
+        for campo in (form.nome, form.valor):
+            for erro in campo.errors:
+                flash(f"{campo.label.text}: {erro}", "danger")
+        app.logger.debug("Habilidade inválida para personagem_id=%s: %s", id, form.errors)
+    return redirect(url_for("detalhe_personagem", id=id, _anchor="habilidades"))
+
+
+@app.route("/habilidades/<int:id>/deletar", methods=["POST"])
+def deletar_habilidade(id):
+    habilidade = db.get_or_404(Habilidade, id)
+    personagem_id = habilidade.personagem_id
+    db.session.delete(habilidade)
+    db.session.commit()
+    app.logger.warning("Habilidade removida: id=%s %r personagem_id=%s", id, habilidade.nome, personagem_id)
+    flash(f"Habilidade \"{habilidade.nome}\" removida.", "warning")
+    return redirect(url_for("detalhe_personagem", id=personagem_id, _anchor="habilidades"))
 
 
 # ─── Crônicas (capítulos e sessões) ───────────────────────────────────────────
