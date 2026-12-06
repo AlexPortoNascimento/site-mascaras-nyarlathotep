@@ -5,11 +5,11 @@ app.py — Cria a aplicação Flask e define as rotas do Portal da Campanha.
 import os
 from datetime import datetime
 
-from flask import Flask, render_template, request
+from flask import Flask, Response, render_template, request
 
 from config import config
 from logs import configura_logging
-from models import db
+from models import Imagem, db
 from seed import popula_banco
 
 ambiente = os.environ.get("APP_ENV", "development")
@@ -41,6 +41,13 @@ def variaveis_globais():
 @app.route("/")
 def index():
     return render_template("home.html")
+
+
+@app.route("/imagens/<int:id>")
+def imagem(id):
+    """Entrega uma imagem guardada no banco (avatar ou mapa)."""
+    img = db.get_or_404(Imagem, id)
+    return Response(img.dados, mimetype=img.mimetype)
 
 
 # ─── Tratadores de erro ───────────────────────────────────────────────────────
