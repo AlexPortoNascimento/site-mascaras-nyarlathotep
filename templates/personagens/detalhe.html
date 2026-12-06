@@ -14,11 +14,21 @@
 <main class="conteudo-principal secao" id="conteudo-principal">
   <div class="container">
 
-    <p class="mb-4">
+    <div class="mb-4 d-flex flex-wrap gap-2">
       <a href="{{ url_for('personagens') }}" class="btn-portal-secundario">
         <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Todos os personagens
       </a>
-    </p>
+      <a href="{{ url_for('editar_personagem', id=p.id) }}" class="btn-portal-secundario">
+        <i class="bi bi-pencil me-1" aria-hidden="true"></i>Editar
+      </a>
+      <form method="post" action="{{ url_for('deletar_personagem', id=p.id) }}"
+            data-confirmar="Remover {{ p.nome }} e todas as suas habilidades? Esta ação não pode ser desfeita.">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn-portal-perigo">
+          <i class="bi bi-trash me-1" aria-hidden="true"></i>Remover
+        </button>
+      </form>
+    </div>
 
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10">

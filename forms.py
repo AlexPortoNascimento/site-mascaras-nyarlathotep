@@ -7,11 +7,22 @@ inserida no template com {{ form.hidden_tag() }}.
 
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileField
-from wtforms import StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length, Regexp
+from wtforms import IntegerField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Regexp
+
+from models import STATUS_PERSONAGEM, TIPOS_PERSONAGEM
 
 EXTENSOES_IMAGEM = ["png", "jpg", "jpeg", "webp"]
 MSG_IMAGEM = "Envie uma imagem PNG, JPG ou WEBP."
+
+
+def campo_numero(rotulo, minimo, maximo, padrao):
+    """IntegerField obrigatório dentro de um intervalo (InputRequired aceita o valor 0)."""
+    return IntegerField(
+        rotulo,
+        default=padrao,
+        validators=[InputRequired(message="Informe um número."), NumberRange(min=minimo, max=maximo)],
+    )
 
 
 class LocalForm(FlaskForm):
@@ -33,4 +44,38 @@ class LocalForm(FlaskForm):
         "Descrição do culto", validators=[DataRequired(), Length(max=2000)], render_kw={"rows": 4}
     )
     arquivo_mapa = FileField("Mapa (imagem)", validators=[FileAllowed(EXTENSOES_IMAGEM, MSG_IMAGEM)])
+    enviar = SubmitField("Salvar")
+
+
+class PersonagemForm(FlaskForm):
+    nome = StringField("Nome", validators=[DataRequired(), Length(max=80)])
+    ocupacao = StringField("Ocupação", validators=[DataRequired(), Length(max=120)])
+    tipo = SelectField("Tipo", choices=TIPOS_PERSONAGEM)
+    status = SelectField("Status", choices=STATUS_PERSONAGEM)
+    bio_curta = TextAreaField(
+        "Biografia curta (aparece no card)",
+        validators=[DataRequired(), Length(max=500)],
+        render_kw={"rows": 3},
+    )
+    bio_completa = TextAreaField(
+        "Biografia completa (aparece na ficha)",
+        validators=[DataRequired(), Length(max=3000)],
+        render_kw={"rows": 6},
+    )
+
+    # Atributos de Chamado de Cthulhu 7ª edição (mesmos nomes do model)
+    forca = campo_numero("FOR", 0, 100, 50)
+    constituicao = campo_numero("CON", 0, 100, 50)
+    tamanho = campo_numero("TAM", 0, 100, 50)
+    destreza = campo_numero("DES", 0, 100, 50)
+    aparencia = campo_numero("APA", 0, 100, 50)
+    inteligencia = campo_numero("INT", 0, 100, 50)
+    poder = campo_numero("POD", 0, 100, 50)
+    educacao = campo_numero("EDU", 0, 100, 50)
+
+    sanidade = campo_numero("Sanidade", 0, 99, 50)
+    pv = campo_numero("PV", 0, 999, 10)
+    pm = campo_numero("PM", 0, 999, 10)
+
+    arquivo_avatar = FileField("Avatar (imagem)", validators=[FileAllowed(EXTENSOES_IMAGEM, MSG_IMAGEM)])
     enviar = SubmitField("Salvar")

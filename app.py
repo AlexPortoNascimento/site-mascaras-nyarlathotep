@@ -12,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.utils import secure_filename
 
 from config import config
-from forms import LocalForm
+from forms import LocalForm, PersonagemForm
 from logs import configura_logging
 from models import TIPOS_PERSONAGEM, Capitulo, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
@@ -101,6 +101,20 @@ def preencher_local(local, form):
     local.clima = form.clima.data
     local.culto_nome = form.culto_nome.data
     local.culto_descricao = form.culto_descricao.data
+
+
+# Campos do PersonagemForm com o mesmo nome dos atributos do model Personagem
+CAMPOS_PERSONAGEM = [
+    "nome", "ocupacao", "tipo", "status", "bio_curta", "bio_completa",
+    "forca", "constituicao", "tamanho", "destreza", "aparencia", "inteligencia", "poder", "educacao",
+    "sanidade", "pv", "pm",
+]
+
+
+def preencher_personagem(personagem, form):
+    """Copia os dados validados do PersonagemForm para o model Personagem."""
+    for campo in CAMPOS_PERSONAGEM:
+        setattr(personagem, campo, getattr(form, campo).data)
 
 
 # ─── Rotas ────────────────────────────────────────────────────────────────────
@@ -241,6 +255,54 @@ def personagens():
 def detalhe_personagem(id):
     p = db.get_or_404(Personagem, id)
     return render_template("personagens/detalhe.html", p=p)
+
+
+@app.route("/personagens/novo", methods=["GET", "POST"])
+def novo_personagem():
+    form = PersonagemForm()
+    if form.validate_on_submit():
+        personagem = Personagem()
+        preencher_personagem(personagem, form)
+        if form.arquivo_avatar.data:
+            personagem.avatar = salvar_imagem(form.arquivo_avatar.data)
+        db.session.add(personagem)
+        if gravar("Falha ao gravar personagem %r", personagem.nome):
+            app.logger.info("Personagem criado: id=%s nome=%r", personagem.id, personagem.nome)
+            flash(f"Personagem \"{personagem.nome}\" adicionado!", "success")
+            return redirect(url_for("detalhe_personagem", id=personagem.id))
+    return render_template("personagens/form.html", form=form, personagem=None, titulo="Novo personagem")
+
+
+@app.route("/personagens/<int:id>/editar", methods=["GET", "POST"])
+def editar_personagem(id):
+    personagem = db.get_or_404(Personagem, id)
+    form = PersonagemForm(obj=personagem)
+    if form.validate_on_submit():
+        preencher_personagem(personagem, form)
+        if form.arquivo_avatar.data:
+            antigo = personagem.avatar
+            personagem.avatar = salvar_imagem(form.arquivo_avatar.data)
+            if antigo:
+                db.session.delete(antigo)
+        if gravar("Falha ao atualizar personagem id=%s", id):
+            app.logger.info("Personagem atualizado: id=%s nome=%r", personagem.id, personagem.nome)
+            flash("Ficha atualizada!", "info")
+            return redirect(url_for("detalhe_personagem", id=personagem.id))
+    return render_template("personagens/form.html", form=form, personagem=personagem,
+                           titulo=f"Editar {personagem.nome}")
+
+
+@app.route("/personagens/<int:id>/deletar", methods=["POST"])
+def deletar_personagem(id):
+    personagem = db.get_or_404(Personagem, id)
+    nome = personagem.nome
+    if personagem.avatar:
+        db.session.delete(personagem.avatar)
+    db.session.delete(personagem)     # cascade: remove também as habilidades
+    db.session.commit()
+    app.logger.warning("Personagem removido: id=%s nome=%r", id, nome)
+    flash(f"Personagem \"{nome}\" removido.", "warning")
+    return redirect(url_for("personagens"))
 
 
 # ─── Crônicas (capítulos e sessões) ───────────────────────────────────────────

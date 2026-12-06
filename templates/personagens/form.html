@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="{{ titulo }}">
+  <h1>{{ titulo }}</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-people me-2" aria-hidden="true"></i>Investigadores &amp; Figuras
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-9">
+        <div class="card-portal p-4 form-portal">
+
+          <form method="POST" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+
+            <h2 class="ficha-secao-titulo">Identificação</h2>
+            <div class="row">
+              {% for campo in [form.nome, form.ocupacao] %}
+                <div class="col-md-6">{% include "partials/_form_campo.html" %}</div>
+              {% endfor %}
+              {% for campo in [form.tipo, form.status] %}
+                <div class="col-6">{% include "partials/_form_campo.html" %}</div>
+              {% endfor %}
+            </div>
+
+            {% for campo in [form.bio_curta, form.bio_completa] %}
+              {% include "partials/_form_campo.html" %}
+            {% endfor %}
+
+            <h2 class="ficha-secao-titulo mt-3">Atributos</h2>
+            <div class="row">
+              {% for campo in [form.forca, form.constituicao, form.tamanho, form.destreza,
+                               form.aparencia, form.inteligencia, form.poder, form.educacao] %}
+                <div class="col-6 col-md-3">{% include "partials/_form_campo.html" %}</div>
+              {% endfor %}
+            </div>
+
+            <h2 class="ficha-secao-titulo mt-3">Estatísticas vitais</h2>
+            <div class="row">
+              {% for campo in [form.sanidade, form.pv, form.pm] %}
+                <div class="col-4">{% include "partials/_form_campo.html" %}</div>
+              {% endfor %}
+            </div>
+
+            {% set campo = form.arquivo_avatar %}{% include "partials/_form_campo.html" %}
+            {% if personagem and personagem.avatar %}
+              <p class="form-text mt-n2 mb-3">
+                Avatar atual: <a href="{{ url_for('imagem', id=personagem.avatar_id) }}" target="_blank" rel="noopener">{{ personagem.avatar.nome }}</a>.
+                Envie um novo arquivo apenas se quiser substituí-lo.
+              </p>
+            {% endif %}
+
+            <div class="d-flex flex-wrap gap-2">
+              {{ form.enviar(class="btn-portal-primario") }}
+              <a href="{{ url_for('detalhe_personagem', id=personagem.id) if personagem else url_for('personagens') }}" class="btn-portal-secundario">Cancelar</a>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
