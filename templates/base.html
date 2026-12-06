@@ -1,5 +1,12 @@
+{#- data-page: usado em style.css para aplicar o fundo específico de cada seção -#}
+{%- set ep = request.endpoint or "" -%}
+{%- if ep == "index" -%}{%- set pagina = "home" -%}
+{%- elif "sess" in ep or "capitulo" in ep -%}{%- set pagina = "sessoes" -%}
+{%- elif "personage" in ep or "habilidade" in ep -%}{%- set pagina = "personagens" -%}
+{%- elif "local" in ep or "mapas" in ep -%}{%- set pagina = "mapas" -%}
+{%- else -%}{%- set pagina = "" -%}{%- endif -%}
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-page="{{ pagina }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
