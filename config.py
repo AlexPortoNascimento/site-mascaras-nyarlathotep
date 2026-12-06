@@ -22,6 +22,9 @@ class Config:
     LOG_DIR = os.path.join(BASE_DIR, "logs")
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
 
+    # Mensagens de validação do WTForms em português (traduções embutidas no WTForms)
+    WTF_I18N_ENABLED = False
+
     # Tamanho máximo de upload (imagens de avatar e mapa): 2 MB
     MAX_CONTENT_LENGTH = 2 * 1024 * 1024
 

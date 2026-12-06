@@ -16,6 +16,14 @@ EXTENSOES_IMAGEM = ["png", "jpg", "jpeg", "webp"]
 MSG_IMAGEM = "Envie uma imagem PNG, JPG ou WEBP."
 
 
+class FormularioPortal(FlaskForm):
+    """Base de todos os formulários: mensagens de validação em português,
+    usando as traduções que já vêm com o WTForms (ver WTF_I18N_ENABLED no config.py)."""
+
+    class Meta:
+        locales = ["pt_BR", "pt"]
+
+
 def campo_numero(rotulo, minimo, maximo, padrao):
     """IntegerField obrigatório dentro de um intervalo (InputRequired aceita o valor 0)."""
     return IntegerField(
@@ -25,7 +33,7 @@ def campo_numero(rotulo, minimo, maximo, padrao):
     )
 
 
-class LocalForm(FlaskForm):
+class LocalForm(FormularioPortal):
     pais = StringField("País", validators=[DataRequired(), Length(max=60)])
     cidade = StringField("Cidade", validators=[DataRequired(), Length(max=80)])
     icone = StringField(
@@ -47,7 +55,7 @@ class LocalForm(FlaskForm):
     enviar = SubmitField("Salvar")
 
 
-class PersonagemForm(FlaskForm):
+class PersonagemForm(FormularioPortal):
     nome = StringField("Nome", validators=[DataRequired(), Length(max=80)])
     ocupacao = StringField("Ocupação", validators=[DataRequired(), Length(max=120)])
     tipo = SelectField("Tipo", choices=TIPOS_PERSONAGEM)
@@ -81,20 +89,20 @@ class PersonagemForm(FlaskForm):
     enviar = SubmitField("Salvar")
 
 
-class HabilidadeForm(FlaskForm):
+class HabilidadeForm(FormularioPortal):
     nome = StringField("Habilidade", validators=[DataRequired(), Length(max=60)])
     valor = campo_numero("Valor (%)", 0, 99, 50)
     enviar = SubmitField("Adicionar")
 
 
-class CapituloForm(FlaskForm):
+class CapituloForm(FormularioPortal):
     titulo = StringField("Título do capítulo", validators=[DataRequired(), Length(max=120)])
     ordem = campo_numero("Ordem na campanha", 0, 999, 1)
     local_id = SelectField("Local", coerce=int)    # opções vindas do banco, definidas na rota
     enviar = SubmitField("Salvar")
 
 
-class SessaoForm(FlaskForm):
+class SessaoForm(FormularioPortal):
     titulo = StringField("Título", validators=[DataRequired(), Length(max=120)])
     data = DateTimeLocalField(
         "Data e hora",
@@ -110,3 +118,12 @@ class SessaoForm(FlaskForm):
         description="Separe os parágrafos com uma linha em branco.",
     )
     enviar = SubmitField("Salvar")
+
+
+class BuscaForm(FormularioPortal):
+    """Busca enviada por GET (só lê dados), por isso sem token CSRF."""
+
+    class Meta:
+        csrf = False
+
+    q = StringField("Buscar", validators=[DataRequired(), Length(min=2, max=80)])

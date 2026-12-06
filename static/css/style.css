@@ -1554,3 +1554,26 @@ a.card-personagem:hover {
   color: var(--cor-sangue);
   font-weight: 600;
 }
+
+/* Busca na navbar */
+.navbar-busca .form-control {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-pergaminho-clr);
+  border: 1px solid var(--cor-sepia-esc);
+  border-right: none;
+  border-radius: var(--raio-borda) 0 0 var(--raio-borda);
+  min-width: 140px;
+}
+
+.navbar-busca-btn {
+  color: var(--cor-tinta);
+  background-color: var(--cor-sepia);
+  border: 1px solid var(--cor-sepia-esc);
+  border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+}
+
+.navbar-busca-btn:hover,
+.navbar-busca-btn:focus {
+  background-color: var(--cor-sepia-clr);
+  color: var(--cor-tinta);
+}

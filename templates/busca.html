@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block titulo %}Busca{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Resultados da busca">
+  <h1>Busca</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-search me-2" aria-hidden="true"></i>
+    {% if termo %}Resultados para &ldquo;{{ termo }}&rdquo; &middot; {{ total }} encontrado(s){% else %}Procure em sessões, personagens e locais{% endif %}
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container">
+
+    <!-- Formulário de busca (BuscaForm, método GET) -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-8 col-lg-6">
+        <form method="GET" action="{{ url_for('busca') }}" class="form-portal" role="search">
+          <div class="input-group">
+            {{ form.q(class="form-control" + (" is-invalid" if form.q.errors else ""), placeholder="Ex.: Elias, Lima, culto...", **{"aria-label": "Termo de busca"}) }}
+            <button type="submit" class="btn-portal-primario"><i class="bi bi-search" aria-hidden="true"></i> Buscar</button>
+          </div>
+          {% for erro in form.q.errors %}
+            <div class="invalid-feedback d-block">{{ erro }}</div>
+          {% endfor %}
+        </form>
+      </div>
+    </div>
+
+    {% if termo and total == 0 %}
+      <p class="text-center citacao-tematica">Nada encontrado. Tente outro termo.</p>
+    {% endif %}
+
+    {% if personagens %}
+      <section class="mb-5" aria-label="Personagens encontrados">
+        <h2 class="section-title">Personagens</h2>
+        {% for p in personagens %}
+          <article class="sessao-item">
+            <h3 class="h5 mb-1"><a href="{{ url_for('detalhe_personagem', id=p.id) }}">{{ p.nome }}</a></h3>
+            <span class="badge-status {{ badge_status.get(p.status, 'badge-vivo') }}">{{ p.status }}</span>
+            <span class="ms-2">{{ p.tipo }} &middot; {{ p.ocupacao }}</span>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if locais %}
+      <section class="mb-5" aria-label="Locais encontrados">
+        <h2 class="section-title">Locais</h2>
+        {% for local in locais %}
+          <article class="sessao-item">
+            <h3 class="h5 mb-1">
+              <a href="{{ url_for('detalhe_local', id=local.id) }}"><i class="bi {{ local.icone }} me-1" aria-hidden="true"></i>{{ local.pais }}</a>
+            </h3>
+            <span>{{ local.cidade }}</span>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if sessoes %}
+      <section class="mb-5" aria-label="Sessões encontradas">
+        <h2 class="section-title">Sessões</h2>
+        {% for s in sessoes %}
+          <article class="sessao-item{% if not s.data %} sessao-item--pendente{% endif %}">
+            <span class="sessao-data">
+              <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ s.data.strftime('%d/%m/%Y') if s.data else 'Data a confirmar' }}
+            </span>
+            <h3 class="h5 mb-1"><a href="{{ url_for('detalhe_sessao', id=s.id) }}">{{ s.titulo }}</a></h3>
+            <span>{{ s.capitulo.titulo }}</span>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

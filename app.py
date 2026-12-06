@@ -8,11 +8,12 @@ from datetime import datetime
 
 from flask import Flask, Response, flash, redirect, render_template, request, url_for
 from flask_wtf.csrf import CSRFProtect
+from sqlalchemy import or_
 from sqlalchemy.exc import IntegrityError
 from werkzeug.utils import secure_filename
 
 from config import config
-from forms import CapituloForm, HabilidadeForm, LocalForm, PersonagemForm, SessaoForm
+from forms import BuscaForm, CapituloForm, HabilidadeForm, LocalForm, PersonagemForm, SessaoForm
 from logs import configura_logging
 from models import TIPOS_PERSONAGEM, Capitulo, Habilidade, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
@@ -61,6 +62,8 @@ def variaveis_globais():
         "ano_atual": datetime.now().year,
         "badge_status": BADGE_STATUS,
         "icone_tipo": ICONE_TIPO,
+        # formulário de busca da navbar (GET: os dados vêm de request.args)
+        "form_busca": BuscaForm(formdata=request.args if request.endpoint == "busca" else None),
     }
 
 
@@ -445,6 +448,37 @@ def deletar_capitulo(id):
     app.logger.warning("Capítulo removido: id=%s titulo=%r (%s sessões)", id, capitulo.titulo, total)
     flash(f"Capítulo \"{capitulo.titulo}\" e suas {total} sessão(ões) removidos.", "warning")
     return redirect(url_for("sessoes"))
+
+
+# ─── Busca ────────────────────────────────────────────────────────────────────
+
+@app.route("/busca")
+def busca():
+    form = BuscaForm(formdata=request.args)
+    termo = ""
+    personagens = locais = sessoes_encontradas = []
+    if request.args and form.validate():
+        termo = form.q.data.strip()
+        personagens = Personagem.query.filter(
+            or_(Personagem.nome.contains(termo), Personagem.ocupacao.contains(termo))
+        ).order_by(Personagem.nome).all()
+        locais = Local.query.filter(
+            or_(Local.pais.contains(termo), Local.cidade.contains(termo))
+        ).order_by(Local.pais).all()
+        sessoes_encontradas = Sessao.query.filter(
+            or_(Sessao.titulo.contains(termo), Sessao.resumo.contains(termo))
+        ).order_by(Sessao.data).all()
+    total = len(personagens) + len(locais) + len(sessoes_encontradas)
+    app.logger.debug("Busca: termo=%r resultados=%s", termo, total)
+    return render_template(
+        "busca.html",
+        form=form,
+        termo=termo,
+        total=total,
+        personagens=personagens,
+        locais=locais,
+        sessoes=sessoes_encontradas,
+    )
 
 
 # ─── Tratadores de erro ───────────────────────────────────────────────────────
