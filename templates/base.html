@@ -30,12 +30,17 @@
 
   {% include "partials/_navbar.html" %}
 
+  {% include "partials/_flash.html" %}
+
   {% block conteudo %}{% endblock %}
 
   {% include "partials/_footer.html" %}
 
   <!-- Bootstrap 5 JS Bundle (inclui Popper para dropdowns) -->
   <script src="{{ url_for('static', filename='vendor/js/bootstrap.bundle.min.js') }}"></script>
+
+  <!-- Confirmação antes de remover registros -->
+  <script src="{{ url_for('static', filename='js/confirmar.js') }}"></script>
 
   {% block scripts %}{% endblock %}
 

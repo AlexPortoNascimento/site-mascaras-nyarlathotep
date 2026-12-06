@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Arquivo muito grande{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Arquivo muito grande">
+  <h1>Arquivo muito grande</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-file-earmark-x me-2" aria-hidden="true"></i>O envio ultrapassou o limite de {{ limite_mb }} MB
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container text-center">
+    <p class="citacao-tematica mb-4">
+      Reduza o tamanho da imagem e tente novamente.
+    </p>
+    <a href="{{ request.referrer or url_for('index') }}" class="btn-portal-primario">
+      <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Voltar ao formulário
+    </a>
+  </div>
+</main>
+{% endblock %}

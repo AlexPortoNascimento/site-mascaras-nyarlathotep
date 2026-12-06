@@ -15,6 +15,12 @@
 <main class="conteudo-principal secao" id="conteudo-principal" aria-label="Grid de locações">
   <div class="container">
 
+    <p class="text-center mb-4">
+      <a href="{{ url_for('novo_local') }}" class="btn-portal-primario">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nova locação
+      </a>
+    </p>
+
     <div class="row g-4" id="grid-locais" aria-label="Lista de países e locações">
       {% for local in locais %}
         <div class="col-12 col-md-6 col-xl-4 d-flex">

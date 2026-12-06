@@ -2,12 +2,17 @@
 app.py — Cria a aplicação Flask e define as rotas do Portal da Campanha.
 """
 
+import mimetypes
 import os
 from datetime import datetime
 
-from flask import Flask, Response, render_template, request
+from flask import Flask, Response, flash, redirect, render_template, request, url_for
+from flask_wtf.csrf import CSRFProtect
+from sqlalchemy.exc import IntegrityError
+from werkzeug.utils import secure_filename
 
 from config import config
+from forms import LocalForm
 from logs import configura_logging
 from models import TIPOS_PERSONAGEM, Capitulo, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
@@ -21,6 +26,7 @@ if not app.config["SECRET_KEY"]:
     raise RuntimeError("Defina a variável de ambiente SECRET_KEY.")
 
 configura_logging(app)
+CSRFProtect(app)     # exige o token CSRF em todo POST
 app.logger.info("Aplicação iniciada (ambiente=%s, debug=%s)", ambiente, app.config["DEBUG"])
 
 db.init_app(app)
@@ -56,6 +62,45 @@ def variaveis_globais():
         "badge_status": BADGE_STATUS,
         "icone_tipo": ICONE_TIPO,
     }
+
+
+# ─── Funções auxiliares ───────────────────────────────────────────────────────
+
+def salvar_imagem(arquivo):
+    """Cria um objeto Imagem a partir de um arquivo enviado (FileField).
+
+    O mimetype vem da extensão (já validada pelo FileAllowed), e não do
+    navegador, para que o arquivo seja sempre servido como imagem.
+    """
+    nome = secure_filename(arquivo.filename) or "imagem"
+    return Imagem(
+        nome=nome,
+        mimetype=mimetypes.guess_type(nome)[0] or "application/octet-stream",
+        dados=arquivo.read(),
+    )
+
+
+def gravar(mensagem_erro, *args):
+    """Faz o commit; em caso de erro, desfaz (rollback), registra no log e avisa o usuário."""
+    try:
+        db.session.commit()
+        return True
+    except IntegrityError:
+        db.session.rollback()
+        app.logger.exception(mensagem_erro, *args)
+        flash("Não foi possível salvar: já existe um registro com esses dados.", "danger")
+        return False
+
+
+def preencher_local(local, form):
+    """Copia os dados validados do LocalForm para o model Local."""
+    local.pais = form.pais.data
+    local.cidade = form.cidade.data
+    local.icone = form.icone.data
+    local.descricao = form.descricao.data
+    local.clima = form.clima.data
+    local.culto_nome = form.culto_nome.data
+    local.culto_descricao = form.culto_descricao.data
 
 
 # ─── Rotas ────────────────────────────────────────────────────────────────────
@@ -119,6 +164,56 @@ def detalhe_local(id):
     return render_template("mapas/detalhe.html", local=local)
 
 
+@app.route("/mapas/novo", methods=["GET", "POST"])
+def novo_local():
+    form = LocalForm()
+    if form.validate_on_submit():
+        local = Local()
+        preencher_local(local, form)
+        if form.arquivo_mapa.data:
+            local.mapa = salvar_imagem(form.arquivo_mapa.data)
+        db.session.add(local)
+        if gravar("Falha ao gravar local %r", local.pais):
+            app.logger.info("Local criado: id=%s pais=%r", local.id, local.pais)
+            flash(f"Locação \"{local.pais}\" adicionada!", "success")
+            return redirect(url_for("detalhe_local", id=local.id))
+    return render_template("mapas/form.html", form=form, local=None, titulo="Nova locação")
+
+
+@app.route("/mapas/<int:id>/editar", methods=["GET", "POST"])
+def editar_local(id):
+    local = db.get_or_404(Local, id)
+    form = LocalForm(obj=local)    # preenche com os dados do banco
+    if form.validate_on_submit():
+        preencher_local(local, form)
+        if form.arquivo_mapa.data:
+            antigo = local.mapa
+            local.mapa = salvar_imagem(form.arquivo_mapa.data)
+            if antigo:
+                db.session.delete(antigo)
+        if gravar("Falha ao atualizar local id=%s", id):
+            app.logger.info("Local atualizado: id=%s pais=%r", local.id, local.pais)
+            flash("Locação atualizada!", "info")
+            return redirect(url_for("detalhe_local", id=local.id))
+    return render_template("mapas/form.html", form=form, local=local, titulo=f"Editar {local.pais}")
+
+
+@app.route("/mapas/<int:id>/deletar", methods=["POST"])
+def deletar_local(id):
+    local = db.get_or_404(Local, id)
+    if local.capitulos:
+        app.logger.warning("Remoção bloqueada: local id=%s possui %s capítulo(s)", id, len(local.capitulos))
+        flash("Esta locação possui capítulos e não pode ser removida. Remova os capítulos antes.", "warning")
+        return redirect(url_for("detalhe_local", id=id))
+    if local.mapa:
+        db.session.delete(local.mapa)
+    db.session.delete(local)
+    db.session.commit()
+    app.logger.warning("Local removido: id=%s pais=%r", id, local.pais)
+    flash(f"Locação \"{local.pais}\" removida.", "warning")
+    return redirect(url_for("mapas"))
+
+
 # ─── Investigadores & Figuras ─────────────────────────────────────────────────
 
 FILTROS_PERSONAGEM = [
@@ -169,6 +264,13 @@ def detalhe_sessao(id):
 def nao_encontrado(erro):
     app.logger.warning("404: %s %s", request.method, request.path)
     return render_template("404.html"), 404
+
+
+@app.errorhandler(413)
+def arquivo_grande(erro):
+    app.logger.warning("413: upload acima do limite em %s", request.path)
+    limite_mb = app.config["MAX_CONTENT_LENGTH"] // (1024 * 1024)
+    return render_template("413.html", limite_mb=limite_mb), 413
 
 
 @app.errorhandler(500)

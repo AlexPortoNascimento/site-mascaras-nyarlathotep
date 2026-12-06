@@ -1493,3 +1493,64 @@ a.card-personagem:hover {
   color: inherit;
   text-decoration: none;
 }
+
+/* Mensagens flash: fixas logo abaixo da navbar */
+.flash-container {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1040;
+  max-width: 720px;
+}
+
+.flash-container .alert {
+  font-family: var(--fonte-corpo);
+  box-shadow: var(--sombra-card-hover);
+}
+
+/* Botão de ação destrutiva (remover) */
+.btn-portal-perigo {
+  font-family: var(--fonte-subtitulo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-pergaminho-clr);
+  background-color: var(--cor-sangue);
+  border: 1px solid var(--cor-sangue-esc);
+  border-radius: var(--raio-borda);
+  padding: 0.6rem 1.5rem;
+  transition: background-color var(--transicao-rapida);
+}
+
+.btn-portal-perigo:hover,
+.btn-portal-perigo:focus {
+  background-color: var(--cor-sangue-esc);
+  color: var(--cor-pergaminho-clr);
+}
+
+.btn-portal-perigo.btn-sm-portal {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* Formulários de cadastro e edição */
+.form-portal .form-control,
+.form-portal .form-select {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-pergaminho-clr);
+  border: 1px solid var(--cor-sepia-esc);
+  color: var(--cor-tinta);
+}
+
+.form-portal .form-control:focus,
+.form-portal .form-select:focus {
+  border-color: var(--cor-sepia);
+  box-shadow: 0 0 0 0.2rem rgba(199, 168, 107, 0.35);
+}
+
+.form-portal .invalid-feedback {
+  color: var(--cor-sangue);
+  font-weight: 600;
+}

@@ -1,0 +1,16 @@
+{# Renderiza um campo de formulário: rótulo, campo e mensagens de erro.
+   Uso: {% for campo in [form.a, form.b] %}{% include "partials/_form_campo.html" %}{% endfor %} #}
+<div class="mb-3">
+  {{ campo.label(class="form-label rolador-label") }}
+  {% if campo.type == "SelectField" %}
+    {{ campo(class="form-select" + (" is-invalid" if campo.errors else "")) }}
+  {% else %}
+    {{ campo(class="form-control" + (" is-invalid" if campo.errors else "")) }}
+  {% endif %}
+  {% if campo.description %}
+    <div class="form-text">{{ campo.description }}</div>
+  {% endif %}
+  {% for erro in campo.errors %}
+    <div class="invalid-feedback d-block">{{ erro }}</div>
+  {% endfor %}
+</div>
