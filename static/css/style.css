@@ -1484,3 +1484,12 @@ div.culto-foto {
     padding-left: 0.5rem;
   }
 }
+
+/* ─── APLICAÇÃO FLASK ──────────────────────────────────────────────────────── */
+
+/* Card de personagem como link para a ficha */
+a.card-personagem,
+a.card-personagem:hover {
+  color: inherit;
+  text-decoration: none;
+}

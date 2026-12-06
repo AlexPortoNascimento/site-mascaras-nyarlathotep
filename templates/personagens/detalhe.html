@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ p.nome }}{% endblock %}
+{% block descricao %}Ficha de {{ p.nome }} — {{ p.ocupacao }}. {{ p.bio_curta|truncate(140) }}{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Ficha de {{ p.nome }}">
+  <h1>{{ p.nome }}</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi {{ icone_tipo.get(p.tipo, 'bi-person') }} me-2" aria-hidden="true"></i>{{ p.ocupacao }}
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container">
+
+    <p class="mb-4">
+      <a href="{{ url_for('personagens') }}" class="btn-portal-secundario">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Todos os personagens
+      </a>
+    </p>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <article class="card-portal p-4 ficha-modal-conteudo">
+
+          <!-- Cabeçalho do personagem -->
+          <div class="ficha-cabecalho d-flex gap-3 align-items-start mb-4">
+            <div class="ficha-avatar-modal">
+              {% if p.avatar %}
+                <img src="{{ url_for('imagem', id=p.avatar_id) }}" alt="Avatar de {{ p.nome }}" class="ficha-avatar-img" />
+              {% else %}
+                <div class="ficha-avatar-placeholder"><i class="bi bi-person-square" aria-hidden="true"></i></div>
+              {% endif %}
+            </div>
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                <span class="badge-status {{ badge_status.get(p.status, 'badge-vivo') }}">{{ p.status }}</span>
+                <span class="ficha-tipo-label">
+                  <i class="bi {{ icone_tipo.get(p.tipo, 'bi-person') }} me-1" aria-hidden="true"></i>{{ p.tipo }}
+                </span>
+              </div>
+              <p class="ficha-ocupacao-modal mb-2">{{ p.ocupacao }}</p>
+              <p class="ficha-bio-modal">{{ p.bio_completa }}</p>
+            </div>
+          </div>
+
+          <!-- Estatísticas vitais -->
+          <div class="ficha-vitais d-flex gap-3 flex-wrap mb-4">
+            <div class="ficha-vital-item">
+              <span class="ficha-vital-label">Sanidade</span>
+              <span class="ficha-vital-valor">{{ p.sanidade }}</span>
+            </div>
+            <div class="ficha-vital-item">
+              <span class="ficha-vital-label">PV</span>
+              <span class="ficha-vital-valor">{{ p.pv }}</span>
+            </div>
+            <div class="ficha-vital-item">
+              <span class="ficha-vital-label">PM</span>
+              <span class="ficha-vital-valor">{{ p.pm }}</span>
+            </div>
+          </div>
+
+          <!-- Tabela de atributos -->
+          <h2 class="ficha-secao-titulo">Atributos</h2>
+          <div class="table-responsive mb-4">
+            <table class="tabela-atributos">
+              <thead>
+                <tr>
+                  <th scope="col">Atributo</th>
+                  <th scope="col">Valor</th>
+                  <th scope="col">Metade</th>
+                  <th scope="col">1/5</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for sigla, valor in p.atributos %}
+                  <tr>
+                    <th scope="row">{{ sigla }}</th>
+                    <td>{{ valor }}</td>
+                    <td>{{ valor // 2 }}</td>
+                    <td>{{ valor // 5 }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Habilidades -->
+          <h2 class="ficha-secao-titulo">Habilidades Principais</h2>
+          <div class="ficha-habilidades mb-2" id="habilidades">
+            {% for h in p.habilidades %}
+              <div class="ficha-habilidade">
+                <div class="ficha-hab-header">
+                  <span class="ficha-hab-nome">{{ h.nome }}</span>
+                  <span class="ficha-hab-valor">{{ h.valor }}%</span>
+                </div>
+                <div class="ficha-hab-barra-bg" role="progressbar" aria-valuenow="{{ h.valor }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ h.nome }}: {{ h.valor }}%">
+                  <div class="ficha-hab-barra" style="width:{{ [h.valor, 100]|min }}%"></div>
+                </div>
+              </div>
+            {% else %}
+              <p style="color:var(--cor-tinta-suave);font-style:italic;">Nenhuma habilidade cadastrada.</p>
+            {% endfor %}
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+  </div>
+</main>
+{% endblock %}

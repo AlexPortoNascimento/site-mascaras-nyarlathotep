@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block titulo %}Investigadores &amp; Figuras{% endblock %}
+{% block descricao %}Investigadores e Figuras — Fichas, biografias e status dos personagens da campanha Máscaras de Nyarlathotep.{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Investigadores e Figuras">
+  <h1>Investigadores &amp; Figuras</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-people me-2" aria-hidden="true"></i>
+    Fichas, biografias e status dos personagens da campanha
+  </p>
+</header>
+
+<main class="conteudo-principal" id="conteudo-principal" aria-label="Grid de personagens">
+
+  <!-- Filtros: links GET com ?tipo= (request.args) -->
+  <section class="secao-alt py-3" id="filtros" aria-label="Filtrar personagens por tipo">
+    <div class="container">
+      <nav class="d-flex flex-wrap justify-content-center gap-2" aria-label="Filtros de tipo de personagem">
+        {% for valor, rotulo, icone in filtros %}
+          <a href="{{ url_for('personagens', tipo=valor) if valor else url_for('personagens') }}"
+             class="{{ 'btn-portal-primario' if tipo_ativo == valor else 'btn-portal-secundario' }}"
+             data-filtro="{{ valor or 'todos' }}"
+             {% if tipo_ativo == valor %}aria-current="page"{% endif %}>
+            <i class="bi {{ icone }} me-1" aria-hidden="true"></i>{{ rotulo }}
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </section>
+
+  <!-- Grid de cards -->
+  <section class="secao" id="grid-personagens-section">
+    <div class="container">
+      <div class="row g-4" id="grid-personagens" aria-label="Lista de personagens">
+        {% for p in personagens %}
+          <div class="col-12 col-sm-6 col-lg-4 d-flex" data-tipo="{{ p.tipo }}">
+            <a href="{{ url_for('detalhe_personagem', id=p.id) }}"
+               class="card-portal card-personagem w-100"
+               aria-label="Ver ficha de {{ p.nome }}">
+              {% if p.avatar %}
+                <img src="{{ url_for('imagem', id=p.avatar_id) }}" alt="Avatar de {{ p.nome }}" class="card-personagem-avatar" loading="lazy" />
+              {% else %}
+                <div class="card-personagem-avatar placeholder-img placeholder-img-sq" aria-label="Sem avatar para {{ p.nome }}">
+                  <i class="bi bi-person-square" style="font-size:3rem;" aria-hidden="true"></i>
+                </div>
+              {% endif %}
+              <div class="card-personagem-corpo">
+
+                <div class="card-personagem-topo">
+                  <span class="card-personagem-tipo">
+                    <i class="bi {{ icone_tipo.get(p.tipo, 'bi-person') }} me-1" aria-hidden="true"></i>{{ p.tipo }}
+                  </span>
+                  <span class="badge-status {{ badge_status.get(p.status, 'badge-vivo') }}">{{ p.status }}</span>
+                </div>
+
+                <h2 class="card-personagem-nome">{{ p.nome }}</h2>
+                <p class="card-personagem-ocupacao">{{ p.ocupacao }}</p>
+                <p class="card-personagem-bio">{{ p.bio_curta }}</p>
+
+                <div class="card-personagem-rodape">
+                  <span class="card-personagem-ver">
+                    Ver ficha completa <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </span>
+                </div>
+
+              </div>
+            </a>
+          </div>
+        {% else %}
+          <div class="col-12 text-center" style="color:var(--cor-tinta-suave);font-style:italic;padding:2rem 0;">
+            <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>Nenhum personagem encontrado.
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
