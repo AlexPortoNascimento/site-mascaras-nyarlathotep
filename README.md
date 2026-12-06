@@ -8,9 +8,8 @@ Aplicação Web em **Flask** de apoio à campanha de RPG *Máscaras de Nyarlatho
 
 | | |
 |---|---|
-| **Nome do grupo** | _(a definir)_ |
 | **Componente** | Alexandre Porto do Nascimento |
-| **Aplicação no PythonAnywhere** | _(link a preencher após a implantação)_ |
+| **Aplicação no PythonAnywhere** | https://alexandreporto.pythonanywhere.com/ |
 | **Código no GitHub** | https://github.com/AlexPortoNascimento/site-mascaras-nyarlathotep |
 
 ### Divisão de tarefas
@@ -255,56 +254,6 @@ A navegação fica na barra superior: **Início**, **Campanha** (Crônicas & Cap
 ### Busca
 
 Digite pelo menos 2 caracteres no campo da barra superior. A busca procura o termo no nome e na ocupação dos personagens, no país e na cidade dos locais e no título e no resumo das sessões, e agrupa os resultados por tipo.
-
----
-
-## Implantação no PythonAnywhere
-
-1. **Preparar e enviar o código:** confirme que `git status` não lista `.env`, `venv/`, `instance/` nem `logs/` e faça `git push`.
-2. **Baixar o código** (Dashboard > Consoles > Bash):
-   ```bash
-   git clone https://github.com/AlexPortoNascimento/site-mascaras-nyarlathotep.git
-   cd site-mascaras-nyarlathotep
-   ```
-3. **Criar o virtualenv e instalar as dependências:**
-   ```bash
-   mkvirtualenv --python=/usr/bin/python3.13 venv
-   pip install -r requirements.txt
-   ```
-4. **Criar o web app:** aba Web > *Add a new web app* > **Manual configuration** > Python 3.13.
-5. **Caminhos na aba Web** (troque `seuusuario` pelo seu usuário):
-   - Source code e Working directory: `/home/seuusuario/site-mascaras-nyarlathotep`
-   - Virtualenv: `/home/seuusuario/.virtualenvs/venv`
-6. **Arquivo WSGI** (link *WSGI configuration file*): apague o conteúdo de exemplo e escreva:
-   ```python
-   import os
-   import sys
-
-   pasta = "/home/seuusuario/site-mascaras-nyarlathotep"
-   if pasta not in sys.path:
-       sys.path.insert(0, pasta)
-
-   from dotenv import load_dotenv
-   load_dotenv(os.path.join(pasta, ".env"))
-
-   from app import app as application
-   ```
-7. **Criar o `.env` no servidor** (ele não vem do Git):
-   ```bash
-   cd ~/site-mascaras-nyarlathotep
-   nano .env
-   ```
-   ```
-   APP_ENV=production
-   SECRET_KEY=cole-aqui-uma-chave-gerada
-   LOG_LEVEL=INFO
-   ```
-8. **Arquivos estáticos** (aba Web > Static files): URL `/static/` → Directory `/home/seuusuario/site-mascaras-nyarlathotep/static`.
-9. **Reload:** clique em *Reload* e acesse `https://seuusuario.pythonanywhere.com`. O banco `instance/portal.db` é criado e populado no primeiro acesso.
-
-**Atualizar a aplicação:** `git pull` no console Bash (e `pip install -r requirements.txt` se as dependências mudarem), depois *Reload*.
-
-**Onde ver erros:** aba Web > *Error log* (por exemplo, "Something went wrong") e `logs/app.log` na pasta do projeto.
 
 ---
 
