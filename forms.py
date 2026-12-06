@@ -7,8 +7,8 @@ inserida no template com {{ form.hidden_tag() }}.
 
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileField
-from wtforms import IntegerField, SelectField, StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Regexp
+from wtforms import DateTimeLocalField, IntegerField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, Regexp
 
 from models import STATUS_PERSONAGEM, TIPOS_PERSONAGEM
 
@@ -85,3 +85,28 @@ class HabilidadeForm(FlaskForm):
     nome = StringField("Habilidade", validators=[DataRequired(), Length(max=60)])
     valor = campo_numero("Valor (%)", 0, 99, 50)
     enviar = SubmitField("Adicionar")
+
+
+class CapituloForm(FlaskForm):
+    titulo = StringField("Título do capítulo", validators=[DataRequired(), Length(max=120)])
+    ordem = campo_numero("Ordem na campanha", 0, 999, 1)
+    local_id = SelectField("Local", coerce=int)    # opções vindas do banco, definidas na rota
+    enviar = SubmitField("Salvar")
+
+
+class SessaoForm(FlaskForm):
+    titulo = StringField("Título", validators=[DataRequired(), Length(max=120)])
+    data = DateTimeLocalField(
+        "Data e hora",
+        format="%Y-%m-%dT%H:%M",
+        validators=[Optional()],
+        description="Deixe em branco se a sessão ainda não tem data definida.",
+    )
+    capitulo_id = SelectField("Capítulo", coerce=int)    # opções vindas do banco, definidas na rota
+    resumo = TextAreaField(
+        "Resumo",
+        validators=[Length(max=20000)],
+        render_kw={"rows": 12},
+        description="Separe os parágrafos com uma linha em branco.",
+    )
+    enviar = SubmitField("Salvar")

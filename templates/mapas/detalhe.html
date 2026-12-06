@@ -89,6 +89,11 @@
       {% else %}
         <p class="text-center" style="color:var(--cor-tinta-suave);font-style:italic;">Nenhum capítulo ambientado aqui ainda.</p>
       {% endif %}
+      <p class="text-center mt-3">
+        <a href="{{ url_for('novo_capitulo', local=local.id) }}" class="btn-portal-secundario">
+          <i class="bi bi-journal-plus me-1" aria-hidden="true"></i>Novo capítulo aqui
+        </a>
+      </p>
     </section>
 
   </div>

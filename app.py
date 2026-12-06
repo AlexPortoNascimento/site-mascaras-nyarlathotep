@@ -12,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.utils import secure_filename
 
 from config import config
-from forms import HabilidadeForm, LocalForm, PersonagemForm
+from forms import CapituloForm, HabilidadeForm, LocalForm, PersonagemForm, SessaoForm
 from logs import configura_logging
 from models import TIPOS_PERSONAGEM, Capitulo, Habilidade, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
@@ -115,6 +115,24 @@ def preencher_personagem(personagem, form):
     """Copia os dados validados do PersonagemForm para o model Personagem."""
     for campo in CAMPOS_PERSONAGEM:
         setattr(personagem, campo, getattr(form, campo).data)
+
+
+def opcoes_locais():
+    """Opções do SelectField de local: [(id, país), ...]."""
+    return [(l.id, f"{l.pais} — {l.cidade}") for l in Local.query.order_by(Local.pais).all()]
+
+
+def opcoes_capitulos():
+    """Opções do SelectField de capítulo: [(id, título), ...]."""
+    return [(c.id, c.titulo) for c in Capitulo.ordenados()]
+
+
+def preencher_sessao(sessao, form):
+    """Copia os dados validados do SessaoForm para o model Sessao."""
+    sessao.titulo = form.titulo.data
+    sessao.data = form.data.data
+    sessao.capitulo_id = form.capitulo_id.data
+    sessao.resumo = form.resumo.data or ""
 
 
 # ─── Rotas ────────────────────────────────────────────────────────────────────
@@ -349,6 +367,84 @@ def sessoes():
 def detalhe_sessao(id):
     sessao = db.get_or_404(Sessao, id)
     return render_template("sessoes/detalhe.html", sessao=sessao)
+
+
+@app.route("/sessoes/nova", methods=["GET", "POST"])
+def nova_sessao():
+    form = SessaoForm()
+    form.capitulo_id.choices = opcoes_capitulos()
+    if not form.capitulo_id.choices:
+        flash("Cadastre um capítulo antes de registrar sessões.", "warning")
+        return redirect(url_for("novo_capitulo"))
+    if request.method == "GET" and request.args.get("capitulo", type=int):
+        form.capitulo_id.data = request.args.get("capitulo", type=int)   # capítulo pré-selecionado
+    if form.validate_on_submit():
+        sessao = Sessao()
+        preencher_sessao(sessao, form)
+        db.session.add(sessao)
+        db.session.commit()
+        app.logger.info("Sessão criada: id=%s titulo=%r data=%s", sessao.id, sessao.titulo, sessao.data)
+        flash(f"Sessão \"{sessao.titulo}\" registrada!", "success")
+        return redirect(url_for("detalhe_sessao", id=sessao.id))
+    return render_template("sessoes/form.html", form=form, sessao=None, titulo="Nova sessão")
+
+
+@app.route("/sessoes/<int:id>/editar", methods=["GET", "POST"])
+def editar_sessao(id):
+    sessao = db.get_or_404(Sessao, id)
+    form = SessaoForm(obj=sessao)
+    form.capitulo_id.choices = opcoes_capitulos()
+    if form.validate_on_submit():
+        preencher_sessao(sessao, form)
+        db.session.commit()
+        app.logger.info("Sessão atualizada: id=%s titulo=%r data=%s", sessao.id, sessao.titulo, sessao.data)
+        flash("Sessão atualizada!", "info")
+        return redirect(url_for("detalhe_sessao", id=sessao.id))
+    return render_template("sessoes/form.html", form=form, sessao=sessao, titulo="Editar sessão")
+
+
+@app.route("/sessoes/<int:id>/deletar", methods=["POST"])
+def deletar_sessao(id):
+    sessao = db.get_or_404(Sessao, id)
+    capitulo_id = sessao.capitulo_id
+    db.session.delete(sessao)
+    db.session.commit()
+    app.logger.warning("Sessão removida: id=%s titulo=%r", id, sessao.titulo)
+    flash(f"Sessão \"{sessao.titulo}\" removida.", "warning")
+    return redirect(url_for("sessoes", capitulo=capitulo_id, _anchor=f"cap-{capitulo_id}"))
+
+
+@app.route("/capitulos/novo", methods=["GET", "POST"])
+def novo_capitulo():
+    form = CapituloForm()
+    form.local_id.choices = opcoes_locais()
+    if not form.local_id.choices:
+        flash("Cadastre uma locação antes de criar capítulos.", "warning")
+        return redirect(url_for("novo_local"))
+    if request.method == "GET":
+        if request.args.get("local", type=int):
+            form.local_id.data = request.args.get("local", type=int)     # local pré-selecionado
+        ultimo = Capitulo.query.order_by(Capitulo.ordem.desc()).first()
+        form.ordem.data = (ultimo.ordem + 1) if ultimo else 1
+    if form.validate_on_submit():
+        capitulo = Capitulo(titulo=form.titulo.data, ordem=form.ordem.data, local_id=form.local_id.data)
+        db.session.add(capitulo)
+        db.session.commit()
+        app.logger.info("Capítulo criado: id=%s titulo=%r local_id=%s", capitulo.id, capitulo.titulo, capitulo.local_id)
+        flash(f"Capítulo \"{capitulo.titulo}\" criado!", "success")
+        return redirect(url_for("sessoes", capitulo=capitulo.id, _anchor=f"cap-{capitulo.id}"))
+    return render_template("sessoes/capitulo_form.html", form=form, titulo="Novo capítulo")
+
+
+@app.route("/capitulos/<int:id>/deletar", methods=["POST"])
+def deletar_capitulo(id):
+    capitulo = db.get_or_404(Capitulo, id)
+    total = len(capitulo.sessoes)
+    db.session.delete(capitulo)     # cascade: remove também as sessões do capítulo
+    db.session.commit()
+    app.logger.warning("Capítulo removido: id=%s titulo=%r (%s sessões)", id, capitulo.titulo, total)
+    flash(f"Capítulo \"{capitulo.titulo}\" e suas {total} sessão(ões) removidos.", "warning")
+    return redirect(url_for("sessoes"))
 
 
 # ─── Tratadores de erro ───────────────────────────────────────────────────────

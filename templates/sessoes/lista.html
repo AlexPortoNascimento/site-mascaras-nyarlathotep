@@ -15,6 +15,15 @@
 <main class="conteudo-principal secao" id="conteudo-principal" aria-label="Sessões por capítulo">
   <div class="container" id="timeline">
 
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+      <a href="{{ url_for('nova_sessao') }}" class="btn-portal-primario">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nova sessão
+      </a>
+      <a href="{{ url_for('novo_capitulo') }}" class="btn-portal-secundario">
+        <i class="bi bi-journal-plus me-1" aria-hidden="true"></i>Novo capítulo
+      </a>
+    </div>
+
     <div id="accordion-capitulos" class="accordion-portal accordion" aria-label="Capítulos da campanha">
       {% for cap in capitulos %}
         {% set aberto = (cap.id == aberto_id) if aberto_id else loop.first %}
@@ -60,11 +69,21 @@
               {% else %}
                 <p style="color:var(--cor-tinta-suave);font-style:italic;">Nenhuma sessão registrada neste capítulo.</p>
               {% endfor %}
-              <p class="mt-3 mb-0">
-                <a href="{{ url_for('detalhe_local', id=cap.local_id) }}">
+              <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <a href="{{ url_for('nova_sessao', capitulo=cap.id) }}" class="btn-portal-secundario">
+                  <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Sessão neste capítulo
+                </a>
+                <form method="post" action="{{ url_for('deletar_capitulo', id=cap.id) }}"
+                      data-confirmar="Remover o capítulo {{ cap.titulo }} e TODAS as suas {{ cap.sessoes|length }} sessões?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn-portal-perigo">
+                    <i class="bi bi-trash me-1" aria-hidden="true"></i>Remover capítulo
+                  </button>
+                </form>
+                <a href="{{ url_for('detalhe_local', id=cap.local_id) }}" class="ms-auto">
                   <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Sobre {{ cap.local.pais }}
                 </a>
-              </p>
+              </div>
             </div>
           </div>
         </div>
