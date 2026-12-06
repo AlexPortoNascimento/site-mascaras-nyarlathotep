@@ -9,7 +9,7 @@ from flask import Flask, Response, render_template, request
 
 from config import config
 from logs import configura_logging
-from models import TIPOS_PERSONAGEM, Imagem, Local, Personagem, db
+from models import TIPOS_PERSONAGEM, Capitulo, Imagem, Local, Personagem, Sessao, db
 from seed import popula_banco
 
 ambiente = os.environ.get("APP_ENV", "development")
@@ -109,6 +109,21 @@ def personagens():
 def detalhe_personagem(id):
     p = db.get_or_404(Personagem, id)
     return render_template("personagens/detalhe.html", p=p)
+
+
+# ─── Crônicas (capítulos e sessões) ───────────────────────────────────────────
+
+@app.route("/sessoes")
+def sessoes():
+    # ?capitulo=<id> indica qual capítulo deve aparecer aberto no accordion
+    aberto = request.args.get("capitulo", type=int)
+    return render_template("sessoes/lista.html", capitulos=Capitulo.ordenados(), aberto_id=aberto)
+
+
+@app.route("/sessoes/<int:id>")
+def detalhe_sessao(id):
+    sessao = db.get_or_404(Sessao, id)
+    return render_template("sessoes/detalhe.html", sessao=sessao)
 
 
 # ─── Tratadores de erro ───────────────────────────────────────────────────────

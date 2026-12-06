@@ -71,7 +71,7 @@
         <ul class="list-unstyled">
           {% for capitulo in local.capitulos %}
             <li class="sessao-item">
-              <h3 class="h5 mb-1">{{ capitulo.titulo }}</h3>
+              <h3 class="h5 mb-1"><a href="{{ url_for('sessoes', capitulo=capitulo.id, _anchor='cap-%d'|format(capitulo.id)) }}">{{ capitulo.titulo }}</a></h3>
               <span class="sessao-contagem">{{ capitulo.sessoes_com_data|length }}/{{ capitulo.sessoes|length }} sessões</span>
             </li>
           {% endfor %}

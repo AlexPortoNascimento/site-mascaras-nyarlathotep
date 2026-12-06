@@ -34,7 +34,8 @@
         </li>
 
         <!-- Dropdown: Campanha -->
-        {% set grupo_campanha = endpoint in ["personagens", "detalhe_personagem", "novo_personagem", "editar_personagem"] %}
+        {% set grupo_campanha = endpoint in ["sessoes", "detalhe_sessao", "nova_sessao", "editar_sessao", "novo_capitulo",
+                                              "personagens", "detalhe_personagem", "novo_personagem", "editar_personagem"] %}
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle {% if grupo_campanha %}active{% endif %}"
              href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
@@ -42,6 +43,12 @@
             <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Campanha
           </a>
           <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item {% if endpoint == 'sessoes' %}active{% endif %}" href="{{ url_for('sessoes') }}"
+                 {% if endpoint == 'sessoes' %}aria-current="page"{% endif %}>
+                <i class="bi bi-book me-2" aria-hidden="true"></i>Crônicas &amp; Capítulos
+              </a>
+            </li>
             <li>
               <a class="dropdown-item {% if endpoint == 'personagens' %}active{% endif %}" href="{{ url_for('personagens') }}"
                  {% if endpoint == 'personagens' %}aria-current="page"{% endif %}>
@@ -64,6 +71,11 @@
               <a class="dropdown-item {% if endpoint == 'mapas' %}active{% endif %}" href="{{ url_for('mapas') }}"
                  {% if endpoint == 'mapas' %}aria-current="page"{% endif %}>
                 <i class="bi bi-map me-2" aria-hidden="true"></i>Mapas &amp; Locações
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{{ url_for('sessoes') }}#timeline">
+                <i class="bi bi-clock-history me-2" aria-hidden="true"></i>Linha do Tempo
               </a>
             </li>
           </ul>

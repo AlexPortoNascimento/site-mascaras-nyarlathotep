@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block titulo %}Crônicas{% endblock %}
+{% block descricao %}Crônicas da Campanha — Resumos e registros de todas as sessões de Máscaras de Nyarlathotep, organizados por capítulo e país.{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Crônicas da Campanha">
+  <h1>Crônicas da Campanha</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-book me-2" aria-hidden="true"></i>
+    Registros das sessões organizados por capítulo
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal" aria-label="Sessões por capítulo">
+  <div class="container" id="timeline">
+
+    <div id="accordion-capitulos" class="accordion-portal accordion" aria-label="Capítulos da campanha">
+      {% for cap in capitulos %}
+        {% set aberto = (cap.id == aberto_id) if aberto_id else loop.first %}
+        <div class="accordion-item" id="cap-{{ cap.id }}">
+          <h2 class="accordion-header" id="heading-{{ cap.id }}">
+            <button
+              class="accordion-button{% if not aberto %} collapsed{% endif %}"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapse-{{ cap.id }}"
+              aria-expanded="{{ 'true' if aberto else 'false' }}"
+              aria-controls="collapse-{{ cap.id }}"
+            >
+              <i class="bi {{ cap.local.icone }} me-2" aria-hidden="true"></i>
+              <span class="capitulo-nome">{{ cap.titulo }}</span>
+              <span class="sessao-contagem" aria-label="{{ cap.sessoes_com_data|length }} de {{ cap.sessoes|length }} sessões com data">{{ cap.sessoes_com_data|length }}/{{ cap.sessoes|length }}</span>
+            </button>
+          </h2>
+          <div
+            id="collapse-{{ cap.id }}"
+            class="accordion-collapse collapse{% if aberto %} show{% endif %}"
+            aria-labelledby="heading-{{ cap.id }}"
+            data-bs-parent="#accordion-capitulos"
+          >
+            <div class="accordion-body">
+              {% for s in cap.sessoes_ordenadas %}
+                <article class="sessao-item{% if not s.data %} sessao-item--pendente{% endif %}" aria-label="{{ s.titulo }}">
+                  {% if s.data %}
+                    <span class="sessao-data"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ s.data.strftime('%d/%m/%Y') }}</span>
+                  {% else %}
+                    <span class="sessao-data sessao-data--pendente"><i class="bi bi-calendar-x me-1" aria-hidden="true"></i>Data a confirmar</span>
+                  {% endif %}
+                  <h3 class="h4">{{ s.titulo }}</h3>
+                  <div class="sessao-resumo">
+                    {% if s.paragrafos %}
+                      <p>{{ s.paragrafos[0]|truncate(320) }}</p>
+                    {% endif %}
+                  </div>
+                  <a href="{{ url_for('detalhe_sessao', id=s.id) }}" class="btn-portal-secundario d-inline-block mt-2">
+                    <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>Ler resumo completo
+                  </a>
+                </article>
+              {% else %}
+                <p style="color:var(--cor-tinta-suave);font-style:italic;">Nenhuma sessão registrada neste capítulo.</p>
+              {% endfor %}
+              <p class="mt-3 mb-0">
+                <a href="{{ url_for('detalhe_local', id=cap.local_id) }}">
+                  <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Sobre {{ cap.local.pais }}
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <p class="text-center" style="color: var(--cor-tinta-suave); font-style: italic; padding: 2rem 0;">
+          <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>Nenhum capítulo cadastrado.
+        </p>
+      {% endfor %}
+    </div>
+
+  </div>
+</main>
+{% endblock %}

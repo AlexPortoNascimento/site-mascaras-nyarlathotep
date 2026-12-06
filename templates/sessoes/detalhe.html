@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ sessao.titulo }}{% endblock %}
+{% block descricao %}{{ sessao.titulo }} — {{ sessao.capitulo.titulo }}.{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="{{ sessao.titulo }}">
+  <h1>{{ sessao.titulo }}</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi {{ sessao.capitulo.local.icone }} me-2" aria-hidden="true"></i>{{ sessao.capitulo.titulo }}
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container">
+
+    <p class="mb-4">
+      <a href="{{ url_for('sessoes', capitulo=sessao.capitulo_id, _anchor='cap-%d'|format(sessao.capitulo_id)) }}" class="btn-portal-secundario">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar às crônicas
+      </a>
+    </p>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-9">
+        <article class="sessao-item{% if not sessao.data %} sessao-item--pendente{% endif %}">
+          {% if sessao.data %}
+            <span class="sessao-data">
+              <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ sessao.data.strftime('%d/%m/%Y às %Hh%M') }}
+            </span>
+          {% else %}
+            <span class="sessao-data sessao-data--pendente"><i class="bi bi-calendar-x me-1" aria-hidden="true"></i>Data a confirmar</span>
+          {% endif %}
+
+          <div class="sessao-resumo mt-3">
+            {% for paragrafo in sessao.paragrafos %}
+              <p>{{ paragrafo }}</p>
+            {% else %}
+              <p style="font-style:italic;">Sem resumo registrado.</p>
+            {% endfor %}
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</main>
+{% endblock %}
