@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Erro interno{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Erro interno do servidor">
+  <h1>Erro interno</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-exclamation-octagon me-2" aria-hidden="true"></i>Algo deu errado do nosso lado
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container text-center">
+    <p class="citacao-tematica mb-4">
+      O erro foi registrado. Tente novamente em alguns instantes.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn-portal-primario">
+      <i class="bi bi-house-door me-2" aria-hidden="true"></i>Voltar ao início
+    </a>
+  </div>
+</main>
+{% endblock %}

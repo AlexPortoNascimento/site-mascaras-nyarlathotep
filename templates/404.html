@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página não encontrada{% endblock %}
+
+{% block conteudo %}
+<header class="page-header" aria-label="Página não encontrada">
+  <h1>404</h1>
+  <p class="subtitulo-tematico mt-2">
+    <i class="bi bi-question-circle me-2" aria-hidden="true"></i>Esta página se perdeu entre as dimensões
+  </p>
+</header>
+
+<main class="conteudo-principal secao" id="conteudo-principal">
+  <div class="container text-center">
+    <p class="citacao-tematica mb-4">
+      O que você procura não está aqui &mdash; ou talvez nunca tenha existido.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn-portal-primario">
+      <i class="bi bi-house-door me-2" aria-hidden="true"></i>Voltar ao início
+    </a>
+  </div>
+</main>
+{% endblock %}

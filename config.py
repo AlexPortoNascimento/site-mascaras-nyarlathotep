@@ -45,6 +45,7 @@ class TestingConfig(Config):
     SECRET_KEY = "chave-de-teste"
     SQLALCHEMY_DATABASE_URI = "sqlite://"   # banco em memória
     WTF_CSRF_ENABLED = False
+    LOG_DIR = os.path.join(BASE_DIR, "logs", "testes")
 
 
 config = {
