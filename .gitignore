@@ -1,0 +1,16 @@
+/referencias
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Dados locais, logs e segredos
+instance/
+logs/
+.env
+
+# Testes locais (não versionados)
+tests/
+requirements-dev.txt
+.pytest_cache/
