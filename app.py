@@ -1,7 +1,3 @@
-"""
-app.py — Cria a aplicação Flask e define as rotas do Portal da Campanha.
-"""
-
 import mimetypes
 import os
 from datetime import datetime
@@ -27,14 +23,14 @@ if not app.config["SECRET_KEY"]:
     raise RuntimeError("Defina a variável de ambiente SECRET_KEY.")
 
 configura_logging(app)
-CSRFProtect(app)     # exige o token CSRF em todo POST
+CSRFProtect(app)
 app.logger.info("Aplicação iniciada (ambiente=%s, debug=%s)", ambiente, app.config["DEBUG"])
 
 db.init_app(app)
 
 with app.app_context():
-    db.create_all()     # cria as tabelas que ainda não existem
-    popula_banco()      # carga inicial (só se o banco estiver vazio)
+    db.create_all()
+    popula_banco()
 
 
 # Classes CSS dos badges de status e ícones por tipo de personagem
@@ -62,12 +58,9 @@ def variaveis_globais():
         "ano_atual": datetime.now().year,
         "badge_status": BADGE_STATUS,
         "icone_tipo": ICONE_TIPO,
-        # formulário de busca da navbar (GET: os dados vêm de request.args)
         "form_busca": BuscaForm(formdata=request.args if request.endpoint == "busca" else None),
     }
 
-
-# ─── Funções auxiliares ───────────────────────────────────────────────────────
 
 def salvar_imagem(arquivo):
     """Cria um objeto Imagem a partir de um arquivo enviado (FileField).
@@ -106,7 +99,6 @@ def preencher_local(local, form):
     local.culto_descricao = form.culto_descricao.data
 
 
-# Campos do PersonagemForm com o mesmo nome dos atributos do model Personagem
 CAMPOS_PERSONAGEM = [
     "nome", "ocupacao", "tipo", "status", "bio_curta", "bio_completa",
     "forca", "constituicao", "tamanho", "destreza", "aparencia", "inteligencia", "poder", "educacao",
@@ -138,8 +130,7 @@ def preencher_sessao(sessao, form):
     sessao.resumo = form.resumo.data or ""
 
 
-# ─── Rotas ────────────────────────────────────────────────────────────────────
-
+# --- Rotas
 @app.route("/")
 def index():
     proxima = Sessao.proxima()
@@ -148,12 +139,10 @@ def index():
         d = proxima.data
         proxima_label = f"{d.day} de {MESES[d.month - 1]} de {d.year}, às {d:%Hh%M}"
 
-    # Último capítulo jogado = capítulo da sessão mais recente que já ocorreu
     ultima_sessao = Sessao.ultima()
     capitulos = Capitulo.ordenados()
     capitulo_destaque = ultima_sessao.capitulo if ultima_sessao else (capitulos[0] if capitulos else None)
 
-    # Próxima locação = local do capítulo seguinte ao capítulo em destaque
     local_destaque = None
     if capitulo_destaque in capitulos:
         posicao = capitulos.index(capitulo_destaque)
@@ -218,7 +207,7 @@ def novo_local():
 @app.route("/mapas/<int:id>/editar", methods=["GET", "POST"])
 def editar_local(id):
     local = db.get_or_404(Local, id)
-    form = LocalForm(obj=local)    # preenche com os dados do banco
+    form = LocalForm(obj=local)
     if form.validate_on_submit():
         preencher_local(local, form)
         if form.arquivo_mapa.data:
@@ -249,7 +238,7 @@ def deletar_local(id):
     return redirect(url_for("mapas"))
 
 
-# ─── Investigadores & Figuras ─────────────────────────────────────────────────
+# --- Investigadores
 
 FILTROS_PERSONAGEM = [
     (None, "Todos", "bi-grid"),
@@ -319,7 +308,7 @@ def deletar_personagem(id):
     nome = personagem.nome
     if personagem.avatar:
         db.session.delete(personagem.avatar)
-    db.session.delete(personagem)     # cascade: remove também as habilidades
+    db.session.delete(personagem)
     db.session.commit()
     app.logger.warning("Personagem removido: id=%s nome=%r", id, nome)
     flash(f"Personagem \"{nome}\" removido.", "warning")
@@ -338,7 +327,6 @@ def nova_habilidade(id):
                         habilidade.id, habilidade.nome, habilidade.valor, id)
         flash(f"Habilidade \"{habilidade.nome}\" adicionada.", "success")
     else:
-        # o formulário fica na ficha: os erros voltam como mensagens flash
         for campo in (form.nome, form.valor):
             for erro in campo.errors:
                 flash(f"{campo.label.text}: {erro}", "danger")
@@ -357,11 +345,10 @@ def deletar_habilidade(id):
     return redirect(url_for("detalhe_personagem", id=personagem_id, _anchor="habilidades"))
 
 
-# ─── Crônicas (capítulos e sessões) ───────────────────────────────────────────
+# --- Capítulos e Sessões
 
 @app.route("/sessoes")
 def sessoes():
-    # ?capitulo=<id> indica qual capítulo deve aparecer aberto no accordion
     aberto = request.args.get("capitulo", type=int)
     return render_template("sessoes/lista.html", capitulos=Capitulo.ordenados(), aberto_id=aberto)
 
@@ -380,7 +367,7 @@ def nova_sessao():
         flash("Cadastre um capítulo antes de registrar sessões.", "warning")
         return redirect(url_for("novo_capitulo"))
     if request.method == "GET" and request.args.get("capitulo", type=int):
-        form.capitulo_id.data = request.args.get("capitulo", type=int)   # capítulo pré-selecionado
+        form.capitulo_id.data = request.args.get("capitulo", type=int)
     if form.validate_on_submit():
         sessao = Sessao()
         preencher_sessao(sessao, form)
@@ -443,14 +430,14 @@ def novo_capitulo():
 def deletar_capitulo(id):
     capitulo = db.get_or_404(Capitulo, id)
     total = len(capitulo.sessoes)
-    db.session.delete(capitulo)     # cascade: remove também as sessões do capítulo
+    db.session.delete(capitulo)
     db.session.commit()
     app.logger.warning("Capítulo removido: id=%s titulo=%r (%s sessões)", id, capitulo.titulo, total)
     flash(f"Capítulo \"{capitulo.titulo}\" e suas {total} sessão(ões) removidos.", "warning")
     return redirect(url_for("sessoes"))
 
 
-# ─── Busca ────────────────────────────────────────────────────────────────────
+# --- Busca
 
 @app.route("/busca")
 def busca():
@@ -481,7 +468,7 @@ def busca():
     )
 
 
-# ─── Tratadores de erro ───────────────────────────────────────────────────────
+# --- Tratadores de Erro
 
 @app.errorhandler(404)
 def nao_encontrado(erro):

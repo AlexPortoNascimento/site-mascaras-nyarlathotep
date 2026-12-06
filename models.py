@@ -1,23 +1,9 @@
-"""
-models.py — Entidades (models) do Portal da Campanha (Aulas 07 e 08).
-
-Relacionamentos:
-    Imagem     1 ── N  Personagem (avatar)
-    Imagem     1 ── N  Local      (mapa)
-    Local      1 ── N  Capitulo
-    Capitulo   1 ── N  Sessao      (cascade: remover o capítulo remove as sessões)
-    Personagem 1 ── N  Habilidade  (cascade: remover o personagem remove as habilidades)
-"""
-
 import re
 from datetime import datetime
 
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
-
-
-# ─── Opções fixas, usadas nos models e nos formulários ────────────────────────
 
 TIPOS_PERSONAGEM = ["PJ", "PNJ", "Antagonista"]
 STATUS_PERSONAGEM = ["Vivo", "Ferido", "Preso", "Morto"]

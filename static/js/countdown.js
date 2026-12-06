@@ -1,9 +1,6 @@
 (function () {
   'use strict';
 
-  // A data da próxima sessão vem do banco: o template home.html a coloca no
-  // atributo data-proxima do elemento #countdown (formato AAAA-MM-DDTHH:MM:SS).
-
   function pad(n) {
     return String(n).padStart(2, '0');
   }

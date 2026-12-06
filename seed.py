@@ -42,8 +42,6 @@ def popula_banco():
     """Grava os dados iniciais (somente se o banco estiver vazio)."""
     if Local.query.count() > 0:
         return
-
-    # Locais (com o mapa) — guardados por id textual para ligar os capítulos
     locais = {}
     for item in _ler_json("locais.json"):
         local = Local(
@@ -59,7 +57,6 @@ def popula_banco():
         locais[item["id"]] = local
         db.session.add(local)
 
-    # Capítulos e sessões
     for item in _ler_json("capitulos.json"):
         capitulo = Capitulo(titulo=item["titulo"], ordem=item["ordem"], local=locais[item["local"]])
         for s in item["sessoes"]:
@@ -68,7 +65,6 @@ def popula_banco():
             capitulo.sessoes.append(Sessao(data=data, titulo=s["titulo"], resumo=resumo))
         db.session.add(capitulo)
 
-    # Personagens e habilidades
     for item in _ler_json("personagens.json"):
         personagem = Personagem(
             nome=item["nome"],

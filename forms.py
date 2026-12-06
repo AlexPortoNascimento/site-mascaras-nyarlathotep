@@ -1,10 +1,3 @@
-"""
-forms.py — Formulários Flask-WTF do Portal da Campanha (Aula 06).
-
-Cada formulário é uma classe que herda de FlaskForm. A proteção CSRF é
-inserida no template com {{ form.hidden_tag() }}.
-"""
-
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileField
 from wtforms import DateTimeLocalField, IntegerField, SelectField, StringField, SubmitField, TextAreaField
@@ -71,7 +64,6 @@ class PersonagemForm(FormularioPortal):
         render_kw={"rows": 6},
     )
 
-    # Atributos de Chamado de Cthulhu 7ª edição (mesmos nomes do model)
     forca = campo_numero("FOR", 0, 100, 50)
     constituicao = campo_numero("CON", 0, 100, 50)
     tamanho = campo_numero("TAM", 0, 100, 50)
@@ -98,7 +90,7 @@ class HabilidadeForm(FormularioPortal):
 class CapituloForm(FormularioPortal):
     titulo = StringField("Título do capítulo", validators=[DataRequired(), Length(max=120)])
     ordem = campo_numero("Ordem na campanha", 0, 999, 1)
-    local_id = SelectField("Local", coerce=int)    # opções vindas do banco, definidas na rota
+    local_id = SelectField("Local", coerce=int)
     enviar = SubmitField("Salvar")
 
 
@@ -110,7 +102,7 @@ class SessaoForm(FormularioPortal):
         validators=[Optional()],
         description="Deixe em branco se a sessão ainda não tem data definida.",
     )
-    capitulo_id = SelectField("Capítulo", coerce=int)    # opções vindas do banco, definidas na rota
+    capitulo_id = SelectField("Capítulo", coerce=int)
     resumo = TextAreaField(
         "Resumo",
         validators=[Length(max=20000)],

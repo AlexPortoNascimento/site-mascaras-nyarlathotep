@@ -1,10 +1,3 @@
-"""
-logs.py — Configuração do logging da aplicação (Aula 09).
-
-As mensagens vão para o terminal (padrão do Flask) e também para o arquivo
-logs/app.log, com rotação para que ele não cresça indefinidamente.
-"""
-
 import logging
 import os
 from logging.handlers import RotatingFileHandler
